@@ -76,14 +76,12 @@ body {
   color: #131313;
 }
 
-.site-mark {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: #101414;
-  flex: none;
+.site-logo {
+  display: block;
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  transition: filter .25s ease;
 }
 
 .site-links {
@@ -240,9 +238,8 @@ body[data-theme="dark"] .site-nav,
 body[data-theme="dark"] .site-brand,
 body[data-theme="dark"] .site-links a { color: #f4f8fb; }
 
-body[data-theme="dark"] .site-mark {
-  background: #102a46;
-  border: 1px solid #b8def02e;
+body[data-theme="dark"] .site-logo {
+  filter: brightness(0) invert(1);
 }
 
 body[data-theme="dark"] .site-links a:hover,

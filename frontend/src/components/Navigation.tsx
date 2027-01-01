@@ -2,6 +2,7 @@
 
 import { startTransition, useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, Moon, Sun, X } from "lucide-react";
 
@@ -54,13 +55,14 @@ export default function Navigation() {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <nav className="site-nav" aria-label="Primary navigation">
         <Link className="site-brand" href="/" onClick={() => setMenuOpen(false)}>
-          <span className="site-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <rect x="4" y="4" width="3" height="12" rx="1.5" fill="#fff" />
-              <path d="M12.5 4L16 4L10.5 16L7 16L12.5 4Z" fill="#0f7266" />
-            </svg>
-          </span>
-          <span>CSEC ASTU</span>
+          <Image
+            src="/csec-logo.png"
+            alt="CSEC ASTU"
+            width={46}
+            height={38}
+            className="site-logo"
+            priority
+          />
         </Link>
 
         <div className="site-links">
