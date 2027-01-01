@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Anton, Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+
+const anton = Anton({
+  weight: "400",
+  variable: "--font-anton",
+  subsets: ["latin"],
+});
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -9,6 +15,12 @@ const bricolage = Bricolage_Grotesque({
 
 const instrument = Instrument_Sans({
   variable: "--font-instrument",
+  subsets: ["latin"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  weight: ["400", "600"],
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
 
@@ -21,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${instrument.variable} h-full antialiased`}
+      className={`${anton.variable} ${bricolage.variable} ${instrument.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
