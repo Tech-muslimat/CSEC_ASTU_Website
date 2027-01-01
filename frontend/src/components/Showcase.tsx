@@ -178,7 +178,7 @@ export default function Showcase() {
   }, [playing, move]);
 
   const small = viewportWidth <= 640;
-  const gap = small ? 165 : Math.min(250, viewportWidth * 0.22);
+  const gap = small ? 145 : Math.min(210, viewportWidth * 0.19);
 
   return (
     <section className={styles.showcase} id="showcase" aria-labelledby="showcase-heading">

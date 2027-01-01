@@ -141,8 +141,8 @@ export default function Timeline() {
       if (isCompact) {
         stage.style.transform = "";
       } else {
-        const k = Math.min(window.innerWidth / 1900, window.innerHeight / 720);
-        stage.style.transform = `translate(0,${(window.innerHeight - 720 * k) / 2}px) scale(${k})`;
+        const k = Math.min(window.innerWidth / 1900, window.innerHeight / 720) * 0.86;
+        stage.style.transform = `translate(${(window.innerWidth - 1900 * k) / 2}px,${(window.innerHeight - 720 * k) / 2}px) scale(${k})`;
       }
       draw();
     };

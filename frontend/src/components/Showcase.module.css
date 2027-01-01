@@ -28,14 +28,14 @@
   --sc-dialog-btn-ink: #ffffff;
 
   position: relative;
-  min-height: 100vh;
+  min-height: auto;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 24px;
-  padding: 56px 16px 48px;
+  gap: 20px;
+  padding: 64px 16px 56px;
   color: var(--sc-ink);
   font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
   background:
@@ -96,8 +96,8 @@
   position: relative;
   z-index: 1;
   margin: 0;
-  font: 600 clamp(22px, 3vw, 30px) / 1.2 var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
-  letter-spacing: -0.025em;
+  font: 600 clamp(20px, 2.2vw, 24px) / 1.2 var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.02em;
   text-align: center;
   color: var(--sc-ink);
 }
@@ -106,9 +106,9 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1200px;
-  height: 500px;
-  perspective: 1300px;
+  max-width: 1100px;
+  height: 410px;
+  perspective: 1200px;
   touch-action: pan-y;
 }
 
@@ -116,11 +116,11 @@
   position: absolute;
   left: 50%;
   top: 0;
-  width: 340px;
-  height: 480px;
-  margin-left: -170px;
+  width: 280px;
+  height: 396px;
+  margin-left: -140px;
   border: 1px solid var(--sc-card-border);
-  border-radius: 26px;
+  border-radius: 22px;
   overflow: hidden;
   background: var(--sc-card-bg);
   color: #f5f5f5;
@@ -135,15 +135,15 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding-top: 80px;
+  padding-top: 62px;
   background:
     radial-gradient(circle at 50% 30%, hsl(var(--h) 55% 44% / 0.55), transparent 62%),
     linear-gradient(var(--sc-art-grad-top), var(--sc-art-grad-bot));
 }
 
 .art svg {
-  width: 150px;
-  height: 150px;
+  width: 118px;
+  height: 118px;
   fill: none;
   stroke: #ffffff;
   stroke-width: 1.4;
@@ -162,7 +162,7 @@
 .info {
   position: absolute;
   inset: auto 0 0;
-  padding: 70px 20px 22px;
+  padding: 54px 18px 18px;
   text-align: center;
   background: var(--sc-info-bg);
 }
@@ -171,42 +171,42 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 10px;
   color: var(--sc-info-label);
 }
 
 .info small::after {
   content: "";
   display: block;
-  width: 36px;
+  width: 32px;
   height: 2px;
-  margin: 8px auto;
+  margin: 7px auto;
   background: var(--sc-accent-soft);
 }
 
 .info h2 {
   margin: 0;
-  font: 600 26px / 1.15 var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  font: 600 22px / 1.15 var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
   letter-spacing: -0.02em;
   color: #ffffff;
 }
 
 .info p {
-  margin: 8px 0 14px;
-  font-size: 14px;
-  line-height: 1.5;
+  margin: 6px 0 12px;
+  font-size: 13px;
+  line-height: 1.48;
   color: var(--sc-info-text);
 }
 
 .info button {
-  min-height: 44px;
-  padding: 0 26px;
-  border-radius: 12px;
+  min-height: 40px;
+  padding: 0 22px;
+  border-radius: 10px;
   border: 1px solid var(--sc-btn-border);
   background: var(--sc-btn-bg);
   color: #ffffff;
   font: inherit;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
@@ -231,15 +231,15 @@
 }
 
 .controls button {
-  min-width: 48px;
-  height: 48px;
-  border-radius: 24px;
+  min-width: 42px;
+  height: 42px;
+  border-radius: 21px;
   border: 1px solid var(--sc-ctrl-border);
   background: var(--sc-ctrl-bg);
   color: var(--sc-ctrl-ink);
-  font: 500 16px var(--font-inter), system-ui, sans-serif;
+  font: 500 15px var(--font-inter), system-ui, sans-serif;
   cursor: pointer;
-  padding: 0 16px;
+  padding: 0 14px;
   transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
@@ -304,18 +304,18 @@
 
 @media (max-width: 640px) {
   .stage {
-    height: 440px;
+    height: 390px;
   }
 
   .card {
-    width: 260px;
-    height: 420px;
-    margin-left: -130px;
+    width: 230px;
+    height: 370px;
+    margin-left: -115px;
   }
 
   .art svg {
-    width: 110px;
-    height: 110px;
+    width: 92px;
+    height: 92px;
   }
 }
 
