@@ -1,25 +1,31 @@
 .showcase {
   --sc-bg: #f6fafb;
-  --sc-glow-center: rgb(15 114 102 / 14%);
-  --sc-glow-left: rgb(15 114 102 / 12%);
-  --sc-glow-right: rgb(10 31 68 / 10%);
+  --sc-glow-center: rgb(15 114 102 / 10%);
+  --sc-glow-left: rgb(15 114 102 / 7%);
+  --sc-glow-right: rgb(10 31 68 / 5%);
   --sc-ink: #0a1f44;
   --sc-muted: #425066;
   --sc-accent: #0f7266;
-  --sc-accent-soft: #63c8b6;
-  --sc-grid: rgb(15 114 102 / 12%);
-  --sc-card-bg: #0f1f24;
-  --sc-card-border: rgb(15 114 102 / 35%);
-  --sc-card-shadow: 0 28px 56px rgb(10 31 68 / 22%);
-  --sc-art-grad-top: #12292d;
-  --sc-art-grad-bot: #081216;
-  --sc-info-bg: linear-gradient(transparent, rgb(6 18 22 / 92%) 45%);
-  --sc-info-label: #9ee3d8;
-  --sc-info-text: #d7e4e2;
-  --sc-btn-border: rgb(255 255 255 / 45%);
-  --sc-btn-bg: rgb(255 255 255 / 12%);
-  --sc-ctrl-border: rgb(10 31 68 / 22%);
-  --sc-ctrl-bg: rgb(255 255 255 / 78%);
+  --sc-accent-soft: #0f7266;
+  --sc-grid: rgb(15 114 102 / 9%);
+  --sc-card-bg: #ffffff;
+  --sc-card-ink: #0a1f44;
+  --sc-card-border: #dce6ec;
+  --sc-card-shadow: 0 22px 50px rgb(10 31 68 / 10%);
+  --sc-art-glow: rgb(15 114 102 / 14%);
+  --sc-art-grad-top: #f1f8f6;
+  --sc-art-grad-bot: #ffffff;
+  --sc-art-icon: #0f7266;
+  --sc-info-bg: linear-gradient(transparent, rgb(255 255 255 / 94%) 42%);
+  --sc-info-label: #0f7266;
+  --sc-info-text: #425066;
+  --sc-btn-border: #c6d6d2;
+  --sc-btn-bg: #ffffff;
+  --sc-btn-ink: #0a1f44;
+  --sc-btn-hover-bg: #0f7266;
+  --sc-btn-hover-ink: #ffffff;
+  --sc-ctrl-border: #d7e1e6;
+  --sc-ctrl-bg: #ffffff;
   --sc-ctrl-ink: #0a1f44;
   --sc-dialog-bg: #ffffff;
   --sc-dialog-ink: #0a1f44;
@@ -48,30 +54,36 @@
 
 :global(body[data-theme="dark"]) .showcase {
   --sc-bg: #000000;
-  --sc-glow-center: rgb(15 114 102 / 24%);
-  --sc-glow-left: rgb(99 200 182 / 14%);
-  --sc-glow-right: rgb(15 114 102 / 16%);
+  --sc-glow-center: rgb(15 114 102 / 20%);
+  --sc-glow-left: rgb(99 200 182 / 10%);
+  --sc-glow-right: rgb(15 114 102 / 12%);
   --sc-ink: #f5f5f5;
   --sc-muted: #a3a3a3;
   --sc-accent: #63c8b6;
   --sc-accent-soft: #63c8b6;
-  --sc-grid: rgb(99 200 182 / 14%);
-  --sc-card-bg: #0a0a0a;
-  --sc-card-border: rgb(255 255 255 / 24%);
-  --sc-card-shadow: 0 30px 60px rgb(0 0 0 / 70%);
+  --sc-grid: rgb(99 200 182 / 12%);
+  --sc-card-bg: #0b0b0b;
+  --sc-card-ink: #f5f5f5;
+  --sc-card-border: rgb(255 255 255 / 16%);
+  --sc-card-shadow: 0 28px 60px rgb(0 0 0 / 75%);
+  --sc-art-glow: rgb(99 200 182 / 20%);
   --sc-art-grad-top: #141414;
-  --sc-art-grad-bot: #050505;
-  --sc-info-bg: linear-gradient(transparent, rgb(0 0 0 / 92%) 45%);
-  --sc-info-label: #9ee3d8;
-  --sc-info-text: #d4d4d4;
-  --sc-btn-border: rgb(255 255 255 / 42%);
-  --sc-btn-bg: rgb(255 255 255 / 10%);
-  --sc-ctrl-border: rgb(255 255 255 / 24%);
-  --sc-ctrl-bg: rgb(255 255 255 / 7%);
+  --sc-art-grad-bot: #090909;
+  --sc-art-icon: #63c8b6;
+  --sc-info-bg: linear-gradient(transparent, rgb(10 10 10 / 95%) 44%);
+  --sc-info-label: #63c8b6;
+  --sc-info-text: #bdbdbd;
+  --sc-btn-border: rgb(255 255 255 / 24%);
+  --sc-btn-bg: rgb(255 255 255 / 6%);
+  --sc-btn-ink: #f5f5f5;
+  --sc-btn-hover-bg: #63c8b6;
+  --sc-btn-hover-ink: #000000;
+  --sc-ctrl-border: rgb(255 255 255 / 18%);
+  --sc-ctrl-bg: #0d0d0d;
   --sc-ctrl-ink: #f5f5f5;
   --sc-dialog-bg: #0e0e0e;
   --sc-dialog-ink: #f5f5f5;
-  --sc-dialog-border: rgb(255 255 255 / 18%);
+  --sc-dialog-border: rgb(255 255 255 / 16%);
   --sc-dialog-btn-bg: #63c8b6;
   --sc-dialog-btn-ink: #000000;
 }
@@ -123,9 +135,9 @@
   border-radius: 22px;
   overflow: hidden;
   background: var(--sc-card-bg);
-  color: #f5f5f5;
+  color: var(--sc-card-ink);
   box-shadow: var(--sc-card-shadow);
-  transition: transform 0.7s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.5s, filter 0.5s;
+  transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.4s, filter 0.4s;
   cursor: pointer;
 }
 
@@ -137,7 +149,7 @@
   align-items: flex-start;
   padding-top: 62px;
   background:
-    radial-gradient(circle at 50% 30%, hsl(var(--h) 55% 44% / 0.55), transparent 62%),
+    radial-gradient(circle at 50% 30%, var(--sc-art-glow), transparent 62%),
     linear-gradient(var(--sc-art-grad-top), var(--sc-art-grad-bot));
 }
 
@@ -145,7 +157,7 @@
   width: 118px;
   height: 118px;
   fill: none;
-  stroke: #ffffff;
+  stroke: var(--sc-art-icon);
   stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -188,7 +200,7 @@
   margin: 0;
   font: 600 22px / 1.15 var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--sc-card-ink);
 }
 
 .info p {
@@ -204,17 +216,18 @@
   border-radius: 10px;
   border: 1px solid var(--sc-btn-border);
   background: var(--sc-btn-bg);
-  color: #ffffff;
+  color: var(--sc-btn-ink);
   font: inherit;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .info button:hover {
-  background: rgb(99 200 182 / 22%);
-  border-color: var(--sc-accent-soft);
+  background: var(--sc-btn-hover-bg);
+  border-color: var(--sc-btn-hover-bg);
+  color: var(--sc-btn-hover-ink);
 }
 
 .card:not(.cardOn) .info p,
@@ -265,11 +278,12 @@
 }
 
 .dialog {
+  width: min(480px, 92vw);
   max-width: min(480px, 92vw);
   margin: auto;
   border: 1px solid var(--sc-dialog-border);
   border-radius: 20px;
-  padding: 28px;
+  padding: 0;
   background: var(--sc-dialog-bg);
   color: var(--sc-dialog-ink);
   line-height: 1.6;
@@ -278,27 +292,79 @@
 
 .dialog::backdrop {
   background: rgb(0 0 0 / 72%);
+  backdrop-filter: blur(4px);
+}
+
+.dialogBody {
+  padding: 28px;
+}
+
+.dialogBadge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--sc-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--sc-accent) 12%, transparent);
+  color: var(--sc-accent);
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .dialog h2 {
   margin: 0 0 10px;
   font: 600 22px / 1.2 var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  color: var(--sc-dialog-ink);
 }
 
-.dialog p {
-  margin: 0 0 20px;
+.dialogLead {
+  margin: 0 0 10px;
   font-size: 15px;
+  font-weight: 500;
+  color: var(--sc-dialog-ink);
+}
+
+.dialogDetails {
+  margin: 0 0 16px;
+  font-size: 14px;
   color: var(--sc-muted);
 }
 
+.dialogList {
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--sc-muted);
+}
+
+.dialogList li::before {
+  content: "✓";
+  display: inline-block;
+  width: 22px;
+  color: var(--sc-accent);
+  font-weight: 700;
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .dialog button {
-  min-height: 44px;
+  min-height: 42px;
   padding: 0 22px;
   border-radius: 10px;
   border: 0;
   background: var(--sc-dialog-btn-bg);
   color: var(--sc-dialog-btn-ink);
-  font: 600 15px var(--font-inter), system-ui, sans-serif;
+  font: 600 14px var(--font-inter), system-ui, sans-serif;
   cursor: pointer;
 }
 
