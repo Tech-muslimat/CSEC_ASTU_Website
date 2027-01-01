@@ -21,17 +21,17 @@
 }
 
 :global(body[data-theme="dark"]) .page {
-  --ct-bg: #061327;
-  --ct-surface: #091a31;
-  --ct-card: #0c1f3a;
-  --ct-ink: #f4f8fb;
-  --ct-body: #c9d6e4;
-  --ct-muted: #8ea5bc;
-  --ct-border: rgb(184 222 240 / 13%);
+  --ct-bg: #000000;
+  --ct-surface: #0a0a0a;
+  --ct-card: #111111;
+  --ct-ink: #f5f5f5;
+  --ct-body: #d4d4d4;
+  --ct-muted: #9a9a9a;
+  --ct-border: rgb(255 255 255 / 12%);
   --ct-accent: #63c8b6;
   --ct-accent-soft: rgb(99 200 182 / 14%);
-  --ct-input-bg: #08182e;
-  --ct-shadow: 0 24px 70px rgb(0 0 0 / 34%);
+  --ct-input-bg: #090909;
+  --ct-shadow: 0 24px 70px rgb(0 0 0 / 55%);
 }
 
 .container {
@@ -267,7 +267,7 @@
 }
 
 :global(body[data-theme="dark"]) .submit {
-  color: #061327;
+  color: #000000;
 }
 
 .submit:hover {

@@ -19,15 +19,15 @@
 }
 
 :global(body[data-theme="dark"]) .page {
-  --ab-bg: #061327;
-  --ab-surface: #091a31;
-  --ab-ink: #f4f8fb;
-  --ab-body: #c9d6e4;
-  --ab-muted: #8ea5bc;
-  --ab-border: rgb(184 222 240 / 13%);
+  --ab-bg: #000000;
+  --ab-surface: #0a0a0a;
+  --ab-ink: #f5f5f5;
+  --ab-body: #d4d4d4;
+  --ab-muted: #9a9a9a;
+  --ab-border: rgb(255 255 255 / 12%);
   --ab-accent: #63c8b6;
   --ab-accent-soft: rgb(99 200 182 / 14%);
-  --ab-navy: #0b2242;
+  --ab-navy: #111111;
 }
 
 .container {
@@ -371,7 +371,7 @@
 .btnPrimary {
   background: #63c8b6;
   border: 1px solid #63c8b6;
-  color: #061327;
+  color: #000000;
 }
 
 .btnSecondary {

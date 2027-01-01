@@ -15,10 +15,10 @@
 }
 
 :global(body[data-theme="dark"]) .footer {
-  --ft-bg: #040e1d;
-  --ft-ink: #f4f8fb;
-  --ft-muted: #8ea5bc;
-  --ft-border: rgb(184 222 240 / 12%);
+  --ft-bg: #000000;
+  --ft-ink: #f5f5f5;
+  --ft-muted: #9a9a9a;
+  --ft-border: rgb(255 255 255 / 12%);
   --ft-accent: #63c8b6;
 }
 
@@ -58,8 +58,8 @@
 }
 
 :global(body[data-theme="dark"]) .mark {
-  background: #102a46;
-  border: 1px solid rgb(184 222 240 / 18%);
+  background: #141414;
+  border: 1px solid rgb(255 255 255 / 16%);
 }
 
 .tagline {

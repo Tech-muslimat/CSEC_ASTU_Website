@@ -5,8 +5,8 @@
 }
 
 :global(body[data-theme="dark"]) .wrap {
-  background: #061327;
-  color: #f4f8fb;
+  background: #000000;
+  color: #f5f5f5;
 }
 
 .introHead {
@@ -71,25 +71,25 @@
 }
 
 :global(body[data-theme="dark"]) .track {
-  --ink: #f4f8fb;
-  --mut: #9db2c1;
-  --line: #b8def02e;
-  --soft: #0d223e;
+  --ink: #f5f5f5;
+  --mut: #a3a3a3;
+  --line: rgb(255 255 255 / 13%);
+  --soft: #0e0e0e;
   --teal: #63c8b6;
-  --tint: #133f47;
-  --bg: #061327;
-  --surface: #0a1b33;
-  --dot: #415c76;
-  --tick: #44647a;
-  --ring: #1d3554;
-  --dash: #2f4b68;
+  --tint: #103230;
+  --bg: #000000;
+  --surface: #0c0c0c;
+  --dot: #3a3a3a;
+  --tick: #3f3f3f;
+  --ring: #222222;
+  --dash: #333333;
   --done: #3b7f76;
-  --note: #7c95aa;
-  --edit-bg: #10323c;
-  --layer-dark: #162e4d;
-  --layer-dark-ink: #f4f8fb;
-  --mini-meta: #8da4b8;
-  --num-label-off: #6d8497;
+  --note: #7a7a7a;
+  --edit-bg: #102a2a;
+  --layer-dark: #181818;
+  --layer-dark-ink: #f5f5f5;
+  --mini-meta: #8a8a8a;
+  --num-label-off: #707070;
 }
 
 .track button {
