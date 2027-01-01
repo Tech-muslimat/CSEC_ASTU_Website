@@ -111,7 +111,7 @@ export default function Divisions() {
     const offscreenContext = offscreen.getContext("2d", { willReadFrequently: true });
     if (!offscreenContext) return;
 
-    const count = window.innerWidth < 700 ? 450 : 800;
+    const count = window.innerWidth < 700 ? 700 : 1400;
     const shapes = divisions.map((division) => {
       offscreenContext.clearRect(0, 0, 100, 100);
       offscreenContext.lineWidth = 5;
@@ -141,7 +141,7 @@ export default function Divisions() {
         const drift = reducedMotion ? 0 : Math.sin(time / 500 + index) * 0.6;
         dot.x += (x - dot.x) * ease;
         dot.y += (y - dot.y) * ease;
-        context.fillRect((dot.x + drift) * 5.6 + 20, (dot.y + drift) * 5.6 + 20, 5, 5);
+        context.fillRect((dot.x + drift) * 5.6 + 20, (dot.y + drift) * 5.6 + 20, 6, 6);
       });
     };
 

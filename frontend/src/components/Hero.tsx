@@ -138,6 +138,7 @@ export default function Hero() {
       const now = performance.now();
       context.globalCompositeOperation = "lighter";
       const index = activeIndexRef.current;
+      context.fillStyle = document.body.dataset.theme === "dark" && index === 0 ? "#ffffff" : scenes[index].color;
       amplitude += ((index === 0 || reducedMotion ? 0 : 1) - amplitude) * 0.04;
       const rotation = amplitude * (Math.sin(now / 1500) * 0.5 + tiltX);
       const verticalRotation = amplitude * tiltY;
