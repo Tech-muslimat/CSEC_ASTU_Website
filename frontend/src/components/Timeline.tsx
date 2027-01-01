@@ -175,11 +175,15 @@ export default function Timeline() {
   };
 
   return (
-    <section
-      id="timeline"
-      ref={trackRef}
-      className={`${styles.track}${compact ? ` ${styles.compact}` : ""}`}
-    >
+    <div id="timeline" className={styles.wrap}>
+      <header className={styles.introHead}>
+        <p className={styles.introEyebrow}>Our Story</p>
+        <h2 className={styles.introTitle}>Our journey through the years.</h2>
+      </header>
+      <section
+        ref={trackRef}
+        className={`${styles.track}${compact ? ` ${styles.compact}` : ""}`}
+      >
       <div className={styles.view}>
         <div className={styles.stage} ref={stageRef}>
           <div className={styles.dial} aria-hidden="true">
@@ -306,5 +310,6 @@ export default function Timeline() {
         </div>
       </div>
     </section>
+    </div>
   );
 }

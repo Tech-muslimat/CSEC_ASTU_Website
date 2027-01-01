@@ -6,6 +6,7 @@ type Division = {
   name: string;
   color: string;
   text: string;
+  tags: readonly string[];
   symbol: (context: CanvasRenderingContext2D) => void;
 };
 
@@ -13,7 +14,8 @@ const divisions: Division[] = [
   {
     name: "Competitive Programming",
     color: "#1557b0",
-    text: "Contests and training that lead to ETCPC and ICPC.",
+    text: "Weekly problem-solving sessions, mock contests, and algorithmic training that prepare members for ETCPC and ICPC competitions.",
+    tags: ["Algorithms", "ETCPC", "ICPC"],
     symbol: (context) => {
       drawLine(context, [30, 25], [8, 50], [30, 75]);
       drawLine(context, [70, 25], [92, 50], [70, 75]);
@@ -23,7 +25,8 @@ const divisions: Division[] = [
   {
     name: "Development",
     color: "#c94f08",
-    text: "We design and ship web and mobile products.",
+    text: "Hands-on collaboration to design, build, and ship modern web and mobile applications while practicing real-world engineering workflows.",
+    tags: ["Web Apps", "Mobile", "Engineering"],
     symbol: (context) => {
       [0, 1.05, 2.1].forEach((angle) => drawRing(context, 50, 50, 44, 16, angle));
       drawRing(context, 50, 50, 4);
@@ -32,7 +35,8 @@ const divisions: Division[] = [
   {
     name: "Data Science",
     color: "#7b35c4",
-    text: "We turn data into models and answers.",
+    text: "Exploring analytics, visualization, and machine learning to transform raw datasets into practical insights and intelligent models.",
+    tags: ["Analytics", "Machine Learning", "Python"],
     symbol: (context) => {
       [20, 42, 64, 82].forEach((y) => drawRing(context, 50, y, 32, 10));
       drawLine(context, [18, 20], [18, 82]);
@@ -42,7 +46,8 @@ const divisions: Division[] = [
   {
     name: "Cybersecurity",
     color: "#0b7d45",
-    text: "We learn how systems break so we can defend them.",
+    text: "Studying how systems, networks, and applications break so members can think critically, test ethically, and defend against real threats.",
+    tags: ["Network Security", "CTF", "Defense"],
     symbol: (context) => {
       drawRing(context, 50, 58, 14);
       [[14, 20], [50, 10], [86, 20], [10, 60], [90, 60], [24, 90], [76, 90]].forEach(([x, y]) => {
@@ -54,7 +59,8 @@ const divisions: Division[] = [
   {
     name: "Blockchain",
     color: "#a52fc9",
-    text: "Web3 and fintech. Not yet confirmed as a division.",
+    text: "Exploring decentralized systems, smart contracts, and fintech concepts through peer research and collaborative experimentation.",
+    tags: ["Web3", "Smart Contracts", "Fintech"],
     symbol: (context) => {
       [[36, 10], [10, 60], [62, 60]].forEach(([x, y]) => context.strokeRect(x, y, 28, 28));
       drawLine(context, [36, 28], [22, 52]);
@@ -65,7 +71,8 @@ const divisions: Division[] = [
   {
     name: "Capacity Building",
     color: "#9a6700",
-    text: "We take new members from basics to first projects.",
+    text: "Guiding new members from programming fundamentals to their first completed projects through structured mentorship and workshops.",
+    tags: ["Fundamentals", "Mentorship", "Workshops"],
     symbol: (context) => {
       [[10, 66], [39, 44], [68, 20]].forEach(([x, y]) => context.strokeRect(x, y, 22, 90 - y));
     },
@@ -73,7 +80,8 @@ const divisions: Division[] = [
   {
     name: "Social Media",
     color: "#c22f66",
-    text: "We tell the club’s story and bring people in.",
+    text: "Capturing events, sharing student achievements, and crafting stories that connect CSEC ASTU with the wider tech community.",
+    tags: ["Storytelling", "Content", "Outreach"],
     symbol: (context) => {
       [8, 23, 40].forEach((radius) => drawRing(context, 50, 50, radius));
     },
@@ -193,7 +201,12 @@ export default function Divisions() {
   const division = divisions[activeIndex];
 
   return (
-    <section id="divisions" ref={sectionRef} className="divisions" style={{ "--division-color": division.color } as CSSProperties}>
+    <div id="divisions" className="divisions-wrap">
+      <header className="section-intro-head">
+        <p className="section-intro-eyebrow">Our Divisions</p>
+        <h2 className="section-intro-title">Specialized tracks built around curiosity and craft.</h2>
+      </header>
+      <section ref={sectionRef} className="divisions" style={{ "--division-color": division.color } as CSSProperties}>
       <div className="division-stage">
         <canvas ref={canvasRef} aria-hidden="true" />
         <div className="division-copy">
@@ -202,6 +215,11 @@ export default function Divisions() {
           </p>
           <h2 key={`title-${activeIndex}`} className="division-name">{division.name}</h2>
           <p key={`text-${activeIndex}`} className="division-text">{division.text}</p>
+          <div key={`tags-${activeIndex}`} className="division-tags" aria-label={`${division.name} focus areas`}>
+            {division.tags.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
+          </div>
           <div className="division-tabs" role="tablist" aria-label="CSEC ASTU divisions">
             {divisions.map((item, index) => (
               <button
@@ -219,5 +237,6 @@ export default function Divisions() {
         </div>
       </div>
     </section>
+    </div>
   );
 }

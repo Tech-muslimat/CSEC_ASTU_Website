@@ -3,23 +3,21 @@
 import { startTransition, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Moon, Sun } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 
 type Theme = "light" | "dark";
 
 const NAV_LINKS = [
-  { href: "/#hero", id: "hero", label: "Home", isRoute: false },
-  { href: "/#divisions", id: "divisions", label: "Divisions", isRoute: false },
-  { href: "/#alumni", id: "alumni", label: "Alumni", isRoute: false },
-  { href: "/#timeline", id: "timeline", label: "Timeline", isRoute: false },
-  { href: "/about", id: "about", label: "About", isRoute: true },
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/gallery", label: "Gallery" },
 ] as const;
 
 export default function Navigation() {
   const pathname = usePathname();
   const [theme, setTheme] = useState<Theme>("light");
   const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState<string>("hero");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("csec-theme") as Theme | null;
@@ -37,28 +35,12 @@ export default function Navigation() {
   }, []);
 
   useEffect(() => {
-    if (pathname !== "/") return;
-
-    const sectionLinks = NAV_LINKS.filter((link) => !link.isRoute);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      { rootMargin: "-35% 0px -50% 0px", threshold: [0, 0.25, 0.5] },
-    );
-
-    sectionLinks.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, [pathname]);
+    const handleResize = () => {
+      if (window.innerWidth > 760) setMenuOpen(false);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const toggleTheme = () => {
     const nextTheme: Theme = theme === "dark" ? "light" : "dark";
@@ -71,7 +53,7 @@ export default function Navigation() {
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <nav className="site-nav" aria-label="Primary navigation">
-        <Link className="site-brand" href="/">
+        <Link className="site-brand" href="/" onClick={() => setMenuOpen(false)}>
           <span className="site-mark" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
               <rect x="4" y="4" width="3" height="12" rx="1.5" fill="#fff" />
@@ -82,16 +64,14 @@ export default function Navigation() {
         </Link>
 
         <div className="site-links">
-          {NAV_LINKS.map(({ href, id, label, isRoute }) => {
-            const isActive = isRoute
-              ? pathname === href
-              : pathname === "/" && activeId === id;
+          {NAV_LINKS.map(({ href, label }) => {
+            const isActive = pathname === href;
             return (
               <Link
-                key={id}
+                key={href}
                 href={href}
                 className={isActive ? "is-active" : undefined}
-                aria-current={isActive ? (isRoute ? "page" : "location") : undefined}
+                aria-current={isActive ? "page" : undefined}
               >
                 {label}
               </Link>
@@ -109,10 +89,60 @@ export default function Navigation() {
           >
             {theme === "dark" ? <Sun size={18} strokeWidth={1.75} /> : <Moon size={18} strokeWidth={1.75} />}
           </button>
-          <a className="site-signin" href="mailto:csec@astu.edu.et">Contact</a>
-          <a className="site-cta" href="mailto:csec@astu.edu.et">Partner with us</a>
+          <Link
+            className={`site-signin${pathname === "/contact" ? " is-active" : ""}`}
+            href="/contact"
+            aria-current={pathname === "/contact" ? "page" : undefined}
+          >
+            Contact
+          </Link>
+          <Link className="site-cta" href="/contact">Partner with us</Link>
+          <button
+            className="site-menu-toggle"
+            type="button"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X size={20} strokeWidth={1.75} /> : <Menu size={20} strokeWidth={1.75} />}
+          </button>
         </div>
       </nav>
+
+      {menuOpen && (
+        <div id="mobile-nav-drawer" className="site-mobile-menu">
+          {NAV_LINKS.map(({ href, label }) => {
+            const isActive = pathname === href;
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={isActive ? "is-active" : undefined}
+                aria-current={isActive ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {label}
+              </Link>
+            );
+          })}
+          <Link
+            href="/contact"
+            className={pathname === "/contact" ? "is-active" : undefined}
+            aria-current={pathname === "/contact" ? "page" : undefined}
+            onClick={() => setMenuOpen(false)}
+          >
+            Contact
+          </Link>
+          <Link
+            className="site-mobile-cta"
+            href="/contact"
+            onClick={() => setMenuOpen(false)}
+          >
+            Partner with us
+          </Link>
+        </div>
+      )}
     </header>
   );
 }
