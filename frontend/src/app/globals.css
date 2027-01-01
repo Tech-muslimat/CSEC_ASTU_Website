@@ -724,11 +724,12 @@ body[data-theme="dark"] .division-hint {
 .alumni-section {
   position: relative;
   overflow: hidden;
-  padding: clamp(5rem, 10vw, 7.5rem) max(6vw, 24px);
+  padding: clamp(3.5rem, 6.5vw, 5.25rem) max(6vw, 24px);
   background:
-    radial-gradient(50% 45% at 50% 18%, rgb(15 114 102 / 22%), transparent 70%),
-    #0a1f44;
-  color: #eaf6fb;
+    radial-gradient(52% 48% at 50% 10%, rgb(15 114 102 / 26%), transparent 70%),
+    #061327;
+  color: #f4f8fb;
+  border-block: 1px solid rgb(184 222 240 / 12%);
 }
 
 .alumni-inner {
@@ -737,52 +738,60 @@ body[data-theme="dark"] .division-hint {
 }
 
 .alumni-header {
-  max-width: 680px;
-  margin: 0 auto 2.5rem;
+  max-width: 600px;
+  margin: 0 auto 1.75rem;
   text-align: center;
 }
 
 .alumni-eyebrow {
   display: inline-block;
-  margin: 0 0 .9rem;
-  padding: .35rem .9rem;
-  border: 1px solid rgb(114 181 213 / 35%);
-  border-radius: 999px;
-  background: rgb(114 181 213 / 10%);
-  color: #8fd3f0;
+  margin: 0 0 .5rem;
+  color: #63c8b6;
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
-  font-size: .75rem;
+  font-size: .68rem;
   font-weight: 600;
-  letter-spacing: .08em;
+  letter-spacing: .12em;
   text-transform: uppercase;
 }
 
 .alumni-section h2 {
-  margin: 0 0 .85rem;
-  font-family: var(--font-sora), system-ui, sans-serif;
-  font-size: clamp(2rem, 4.4vw, 3.5rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -.035em;
+  margin: 0 0 .45rem;
+  font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -.022em;
+  color: #f4f8fb;
   text-wrap: balance;
 }
 
 .alumni-lead {
   margin: 0;
-  color: #b7c9dc;
-  font-size: clamp(.98rem, 1.2vw, 1.1rem);
+  color: #9db2c1;
+  font-size: clamp(.86rem, .98vw, .94rem);
+  line-height: 1.55;
+}
+
+.alumni-map-frame {
+  border: 1px solid rgb(184 222 240 / 14%);
+  border-radius: 22px;
+  background:
+    radial-gradient(60% 70% at 50% 45%, rgb(15 114 102 / 14%), transparent 72%),
+    rgb(10 27 51 / 72%);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 32%);
+  overflow: hidden;
 }
 
 .alumni-map {
   position: relative;
   max-width: 1000px;
-  margin: 0 auto 2rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(.75rem, 2vw, 1.75rem) .5rem;
 }
 
 .alumni-map svg {
   display: block;
   width: 100%;
-  filter: drop-shadow(0 20px 50px rgb(0 0 0 / 28%));
 }
 
 .alumni-map path {
@@ -798,57 +807,94 @@ body[data-theme="dark"] .division-hint {
   margin: -14px;
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(#f2f25c 22%, transparent 28%);
+  background: radial-gradient(#63c8b6 22%, transparent 28%);
   cursor: pointer;
   transition: transform .2s ease;
 }
 
-.alumni-map button:hover { transform: scale(1.2); }
+.alumni-map button:hover { transform: scale(1.22); }
 
 .alumni-map button::after {
   content: "";
   position: absolute;
   inset: 6px;
-  border: 2px solid #f2f25c;
+  border: 1.5px solid #63c8b6;
   border-radius: 50%;
-  animation: alumni-ping 2s ease-out infinite;
+  animation: alumni-ping 2.2s ease-out infinite;
   animation-delay: var(--alumni-delay);
 }
 
 .alumni-map button[aria-pressed="true"] {
-  background: radial-gradient(#fff 35%, #f2f25c 45%, transparent 70%);
-  box-shadow: 0 0 0 5px rgb(242 242 92 / 35%), 0 0 24px #f2f25c;
+  z-index: 3;
+  background: radial-gradient(#fff 30%, #63c8b6 48%, transparent 72%);
+  box-shadow: 0 0 0 6px rgb(99 200 182 / 24%), 0 0 24px rgb(99 200 182 / 65%);
+}
+
+.alumni-pin-label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  padding: .22rem .58rem;
+  border: 1px solid rgb(99 200 182 / 45%);
+  border-radius: 999px;
+  background: rgb(6 19 39 / 92%);
+  color: #f4f8fb;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: .66rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 35%);
 }
 
 @keyframes alumni-ping {
-  from { transform: scale(.4); opacity: 1; }
-  to { transform: scale(2.4); opacity: 0; }
+  from { transform: scale(.45); opacity: .95; }
+  to { transform: scale(2.3); opacity: 0; }
+}
+
+.alumni-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem clamp(1rem, 2.5vw, 2rem) 1.5rem;
+  border-top: 1px solid rgb(184 222 240 / 12%);
+  background: rgb(6 19 39 / 55%);
 }
 
 .alumni-spotlight {
   width: fit-content;
   max-width: 100%;
-  margin: 0 auto 1.4rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: .55rem;
-  padding: .85rem 1.45rem;
-  border: 1px solid rgb(255 255 255 / 14%);
+  padding: .55rem 1.15rem;
+  border: 1px solid rgb(99 200 182 / 28%);
   border-radius: 999px;
-  background: rgb(255 255 255 / 7%);
-  backdrop-filter: blur(10px);
-  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  background: rgb(99 200 182 / 8%);
+  font-size: clamp(.9rem, 1.1vw, 1rem);
 }
 
 .alumni-spotlight-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: #f2f25c;
-  box-shadow: 0 0 12px #f2f25c;
+  background: #63c8b6;
+  box-shadow: 0 0 10px rgb(99 200 182 / 80%);
   flex: none;
+}
+
+.alumni-spotlight-index {
+  color: #63c8b6;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: .72rem;
+  font-weight: 500;
+  padding-right: .35rem;
+  border-right: 1px solid rgb(184 222 240 / 20%);
 }
 
 .alumni-spotlight strong {
@@ -856,36 +902,36 @@ body[data-theme="dark"] .division-hint {
   font-weight: 600;
 }
 
-.alumni-spotlight-sep { color: #7e97b3; }
-.alumni-spotlight-city { color: #8fd3f0; font-weight: 500; }
+.alumni-spotlight-sep { color: #647c94; }
+.alumni-spotlight-city { color: #63c8b6; font-weight: 500; }
 
 .alumni-cities {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: .5rem;
+  gap: .4rem;
 }
 
 .alumni-cities button {
-  padding: .42rem .95rem;
-  border: 1px solid rgb(184 222 240 / 22%);
+  padding: .34rem .82rem;
+  border: 1px solid rgb(184 222 240 / 16%);
   border-radius: 999px;
   background: transparent;
-  color: #c2d4e6;
-  font: 500 .86rem var(--font-instrument), system-ui, sans-serif;
+  color: #9db2c1;
+  font: 500 .8rem var(--font-inter), system-ui, sans-serif;
   cursor: pointer;
   transition: border-color .2s ease, background .2s ease, color .2s ease;
 }
 
 .alumni-cities button:hover {
-  border-color: rgb(242 242 92 / 55%);
-  color: #fff;
+  border-color: rgb(99 200 182 / 55%);
+  color: #f4f8fb;
 }
 
 .alumni-cities button.is-active {
-  border-color: #f2f25c;
-  background: rgb(242 242 92 / 14%);
-  color: #fff;
+  border-color: #63c8b6;
+  background: rgb(99 200 182 / 14%);
+  color: #f4f8fb;
 }
 
 .h-stats {
