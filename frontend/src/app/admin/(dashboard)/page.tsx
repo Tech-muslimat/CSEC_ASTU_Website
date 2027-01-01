@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   Calendar,
   Clock,
   FileEdit,
@@ -64,16 +65,35 @@ export default function AdminOverviewPage() {
     { label: "Drafts", value: data.stats.draftCount, icon: FileEdit, href: "/admin/events" },
   ];
 
+  const totalContent = Math.max(
+    1,
+    data.stats.totalPublishedEvents +
+      data.stats.totalNews +
+      data.stats.totalGallery +
+      data.stats.totalDivisions +
+      data.stats.totalTimeline,
+  );
+
+  const breakdown = [
+    { label: "Events & Projects", count: data.stats.totalPublishedEvents, color: "#0891b2" },
+    { label: "Divisions", count: data.stats.totalDivisions, color: "#0f7266" },
+    { label: "Gallery Photos", count: data.stats.totalGallery, color: "#2563eb" },
+    { label: "Timeline Milestones", count: data.stats.totalTimeline, color: "#7c3aed" },
+    { label: "News Articles", count: data.stats.totalNews, color: "#d97706" },
+  ];
+
   return (
     <div>
-      <div className={styles.pageHeader}>
+      <section className={styles.heroBanner}>
         <div>
-          <h2 className={styles.pageTitle}>Overview</h2>
-          <p className={styles.pageSub}>
-            {data.stats.totalDivisions} divisions · {data.stats.totalTimeline} timeline milestones
+          <p className={styles.heroEyebrow}>CSEC ASTU · Management Console</p>
+          <h2 className={styles.heroTitle}>Everything in one clean workspace.</h2>
+          <p className={styles.heroSub}>
+            {data.stats.totalDivisions} divisions · {data.stats.totalTimeline} milestones ·{" "}
+            {data.stats.draftCount} draft{data.stats.draftCount === 1 ? "" : "s"} waiting for review
           </p>
         </div>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <div className={styles.heroActions}>
           <Link href="/admin/gallery" className={`${styles.btn} ${styles.btnSecondary}`}>
             <ImageIcon size={15} />
             Upload Photos
@@ -87,21 +107,54 @@ export default function AdminOverviewPage() {
             New Event
           </Link>
         </div>
-      </div>
+      </section>
 
       <div className={styles.statsGrid}>
         {statCards.map(({ label, value, icon: Icon, href }) => (
           <Link key={label} href={href} className={styles.statCard} style={{ textDecoration: "none" }}>
-            <div>
+            <div style={{ minWidth: 0 }}>
               <div className={styles.statLabel}>{label}</div>
               <div className={styles.statValue}>{value}</div>
             </div>
-            <div className={styles.statIcon} aria-hidden="true">
-              <Icon size={17} />
+            <div className={styles.statRight}>
+              <div className={styles.statIcon} aria-hidden="true">
+                <Icon size={17} />
+              </div>
+              <ArrowUpRight size={14} className={styles.statArrow} aria-hidden="true" />
             </div>
           </Link>
         ))}
       </div>
+
+      <section className={styles.panel} style={{ marginBottom: 18 }}>
+        <div className={styles.panelHeader}>
+          <h3 className={styles.panelTitle}>Content Breakdown</h3>
+          <span className={styles.fieldHint}>{totalContent} total live items</span>
+        </div>
+        <div className={styles.panelBody}>
+          <div className={styles.breakdownList}>
+            {breakdown.map((row) => {
+              const pct = Math.round((row.count / totalContent) * 100);
+              return (
+                <div key={row.label} className={styles.breakdownRow}>
+                  <div className={styles.breakdownMeta}>
+                    <span className={styles.breakdownLabel}>{row.label}</span>
+                    <span className={styles.breakdownVal}>
+                      {row.count} · {pct}%
+                    </span>
+                  </div>
+                  <div className={styles.breakdownTrack}>
+                    <div
+                      className={styles.breakdownFill}
+                      style={{ width: `${Math.max(pct, row.count > 0 ? 4 : 0)}%`, background: row.color }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       <div className={styles.twoCol}>
         <section className={styles.panel}>

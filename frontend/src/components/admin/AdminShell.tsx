@@ -27,17 +27,40 @@ import type { AdminUser } from "@/types/cms";
 import { ToastProvider, useToast } from "./ToastContext";
 import styles from "./admin.module.css";
 
-const NAV_ITEMS = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/events", label: "Events", icon: Calendar },
-  { href: "/admin/news", label: "News & Announcements", icon: Newspaper },
-  { href: "/admin/members", label: "Members & Leadership", icon: Users },
-  { href: "/admin/divisions", label: "Divisions & Teams", icon: Layers },
-  { href: "/admin/gallery", label: "Gallery", icon: ImageIcon },
-  { href: "/admin/timeline", label: "History & Timeline", icon: History },
-  { href: "/admin/settings", label: "Website Settings", icon: Settings },
-  { href: "/admin/logs", label: "Activity Logs", icon: Activity },
-] as const;
+type NavItem = { href: string; label: string; icon: typeof LayoutDashboard };
+type NavGroup = { label: string; items: NavItem[] };
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    label: "Overview",
+    items: [{ href: "/admin", label: "Dashboard", icon: LayoutDashboard }],
+  },
+  {
+    label: "Content",
+    items: [
+      { href: "/admin/events", label: "Events & Projects", icon: Calendar },
+      { href: "/admin/news", label: "News & Announcements", icon: Newspaper },
+      { href: "/admin/gallery", label: "Gallery", icon: ImageIcon },
+      { href: "/admin/timeline", label: "History & Timeline", icon: History },
+    ],
+  },
+  {
+    label: "Organization",
+    items: [
+      { href: "/admin/members", label: "Members & Leadership", icon: Users },
+      { href: "/admin/divisions", label: "Divisions & Teams", icon: Layers },
+    ],
+  },
+  {
+    label: "System",
+    items: [
+      { href: "/admin/settings", label: "Website Settings", icon: Settings },
+      { href: "/admin/logs", label: "Activity Logs", icon: Activity },
+    ],
+  },
+];
+
+const ALL_NAV_ITEMS: NavItem[] = NAV_GROUPS.flatMap((group) => group.items);
 
 function AdminShellInner({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -65,7 +88,7 @@ function AdminShellInner({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const prevBg = document.body.style.background;
-    document.body.style.background = theme === "dark" ? "#000000" : "#f8fafc";
+    document.body.style.background = theme === "dark" ? "#000000" : "#f6f8fb";
     return () => {
       document.body.style.background = prevBg;
     };
@@ -119,9 +142,9 @@ function AdminShellInner({ children }: { children: ReactNode }) {
   }
 
   const currentNav =
-    NAV_ITEMS.find((item) =>
+    ALL_NAV_ITEMS.find((item) =>
       item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href),
-    ) ?? NAV_ITEMS[0];
+    ) ?? ALL_NAV_ITEMS[0];
 
   const initials = (user?.name ?? "AD")
     .split(" ")
@@ -165,27 +188,32 @@ function AdminShellInner({ children }: { children: ReactNode }) {
           </div>
 
           <nav className={styles.nav} aria-label="Admin navigation">
-            {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-              const active =
-                href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  title={collapsed ? label : undefined}
-                  className={`${styles.navLink}${active ? ` ${styles.navLinkActive}` : ""}`}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  <Icon size={18} strokeWidth={1.85} />
-                  {!collapsed && <span>{label}</span>}
-                </Link>
-              );
-            })}
+            {NAV_GROUPS.map((group) => (
+              <div key={group.label} className={styles.navGroup}>
+                {!collapsed && <div className={styles.navGroupLabel}>{group.label}</div>}
+                {group.items.map(({ href, label, icon: Icon }) => {
+                  const active =
+                    href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
+                  return (
+                    <Link
+                      key={href}
+                      href={href}
+                      title={collapsed ? label : undefined}
+                      className={`${styles.navLink}${active ? ` ${styles.navLinkActive}` : ""}`}
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      <Icon size={17} strokeWidth={1.85} />
+                      {!collapsed && <span>{label}</span>}
+                    </Link>
+                  );
+                })}
+              </div>
+            ))}
           </nav>
 
           <div className={styles.sidebarFooter}>
             <Link href="/" target="_blank" className={styles.publicLink} title="View Public Website">
-              <ExternalLink size={16} />
+              <ExternalLink size={15} />
               {!collapsed && <span>View Public Website</span>}
             </Link>
 
@@ -209,7 +237,7 @@ function AdminShellInner({ children }: { children: ReactNode }) {
                   aria-label="Sign out"
                   onClick={() => void handleLogout()}
                 >
-                  <LogOut size={16} />
+                  <LogOut size={15} />
                 </button>
               )}
             </div>
@@ -227,9 +255,17 @@ function AdminShellInner({ children }: { children: ReactNode }) {
               >
                 {mobileOpen ? <X size={18} /> : <Menu size={18} />}
               </button>
-              <h1 className={styles.topbarTitle}>{currentNav.label}</h1>
+              <div className={styles.breadcrumb}>
+                <span className={styles.breadcrumbRoot}>Console</span>
+                <span className={styles.breadcrumbSep}>/</span>
+                <h1 className={styles.topbarTitle}>{currentNav.label}</h1>
+              </div>
             </div>
             <div className={styles.topbarRight}>
+              <span className={styles.livePill} title="Connected to API">
+                <span className={styles.liveDot} aria-hidden="true" />
+                Live
+              </span>
               <button
                 type="button"
                 className={styles.iconBtn}
@@ -239,7 +275,11 @@ function AdminShellInner({ children }: { children: ReactNode }) {
               >
                 {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
               </button>
-              <Link href="/" target="_blank" className={`${styles.btn} ${styles.btnSecondary} ${styles.btnSm}`}>
+              <Link
+                href="/"
+                target="_blank"
+                className={`${styles.btn} ${styles.btnSecondary} ${styles.btnSm}`}
+              >
                 <ExternalLink size={14} />
                 View Site
               </Link>
