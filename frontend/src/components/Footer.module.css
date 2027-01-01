@@ -1,0 +1,124 @@
+.footer {
+  --ft-bg: #f8fafb;
+  --ft-ink: #0a1f44;
+  --ft-muted: #5c6b7e;
+  --ft-border: #e5ecef;
+  --ft-accent: #0f7266;
+
+  background: var(--ft-bg);
+  color: var(--ft-ink);
+  border-top: 1px solid var(--ft-border);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+:global(body[data-theme="dark"]) .footer {
+  --ft-bg: #040e1d;
+  --ft-ink: #f4f8fb;
+  --ft-muted: #8ea5bc;
+  --ft-border: rgb(184 222 240 / 12%);
+  --ft-accent: #63c8b6;
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(2.75rem, 5vw, 3.75rem) max(6vw, 24px) 2rem;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--ft-border);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ft-ink);
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #101414;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+:global(body[data-theme="dark"]) .mark {
+  background: #102a46;
+  border: 1px solid rgb(184 222 240 / 18%);
+}
+
+.tagline {
+  max-width: 34ch;
+  margin: 0.85rem 0 0;
+  color: var(--ft-muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.colHeading {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ft-muted);
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.links a,
+.links span {
+  color: var(--ft-ink);
+  font-size: 0.94rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.links a:hover {
+  color: var(--ft-accent);
+}
+
+.mutedItem {
+  color: var(--ft-muted) !important;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1.4rem;
+  color: var(--ft-muted);
+  font-size: 0.84rem;
+}
+
+@media (max-width: 780px) {
+  .top {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
