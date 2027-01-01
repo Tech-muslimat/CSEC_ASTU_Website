@@ -27,36 +27,63 @@ export default function Alumni() {
 
   return (
     <section id="alumni" className="alumni-section">
-      <h2>Our alumni around the world</h2>
-      <p>Sample data. Tap a light.</p>
-      <div className="alumni-map">
-        <svg viewBox="0 0 494.7 265.7" aria-hidden="true">
-          <defs>
-            <pattern id="alumni-dots" width="4" height="4" patternUnits="userSpaceOnUse">
-              <circle cx="1.5" cy="1.5" r="1.15" fill="#72b5d5" />
-            </pattern>
-          </defs>
-          <g>
-            <path d={worldMapPaths[0]} />
-            <path d={worldMapPaths[1]} />
-          </g>
-        </svg>
-        {alumni.map(([itemRole, itemCity, longitude, latitude], index) => (
-          <button
-            key={itemCity}
-            type="button"
-            aria-label={`${itemRole}, ${itemCity}`}
-            aria-pressed={activeIndex === index}
-            style={{
-              left: `${mapX(longitude) / 4.947}%`,
-              top: `${mapY(latitude) / 2.657}%`,
-              "--alumni-delay": `${index * 0.25}s`,
-            } as CSSProperties}
-            onClick={() => setActiveIndex(index)}
-          />
-        ))}
+      <div className="alumni-inner">
+        <header className="alumni-header">
+          <p className="alumni-eyebrow">Global Network</p>
+          <h2>Our alumni around the world</h2>
+          <p className="alumni-lead">Sample data. Select a light or city to see where our community builds.</p>
+        </header>
+
+        <div className="alumni-map">
+          <svg viewBox="0 0 494.7 265.7" aria-hidden="true">
+            <defs>
+              <pattern id="alumni-dots" width="4" height="4" patternUnits="userSpaceOnUse">
+                <circle cx="1.5" cy="1.5" r="1.15" fill="#72b5d5" />
+              </pattern>
+            </defs>
+            <g>
+              <path d={worldMapPaths[0]} />
+              <path d={worldMapPaths[1]} />
+            </g>
+          </svg>
+          {alumni.map(([itemRole, itemCity, longitude, latitude], index) => (
+            <button
+              key={itemCity}
+              type="button"
+              aria-label={`${itemRole}, ${itemCity}`}
+              title={`${itemCity} — ${itemRole}`}
+              aria-pressed={activeIndex === index}
+              style={{
+                left: `${mapX(longitude) / 4.947}%`,
+                top: `${mapY(latitude) / 2.657}%`,
+                "--alumni-delay": `${index * 0.25}s`,
+              } as CSSProperties}
+              onClick={() => setActiveIndex(index)}
+            />
+          ))}
+        </div>
+
+        <div id="who" className="alumni-spotlight" aria-live="polite">
+          <span className="alumni-spotlight-dot" aria-hidden="true" />
+          <strong>{role}</strong>
+          <span className="alumni-spotlight-sep" aria-hidden="true">·</span>
+          <span className="alumni-spotlight-city">{city}</span>
+        </div>
+
+        <div className="alumni-cities" role="group" aria-label="Alumni cities">
+          {alumni.map(([, itemCity], index) => (
+            <button
+              key={itemCity}
+              type="button"
+              className={activeIndex === index ? "is-active" : undefined}
+              aria-pressed={activeIndex === index}
+              onClick={() => setActiveIndex(index)}
+            >
+              {itemCity}
+            </button>
+          ))}
+        </div>
       </div>
-      <p id="who" className="alumni-who" aria-live="polite">{role} · {city}</p>
     </section>
   );
 }

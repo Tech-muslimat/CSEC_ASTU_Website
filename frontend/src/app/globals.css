@@ -18,12 +18,18 @@
 
 html { scroll-behavior: smooth; }
 
+::selection {
+  background: rgb(15 114 102 / 18%);
+  color: inherit;
+}
+
 body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-instrument), Arial, sans-serif;
   line-height: 1.55;
+  overflow-x: clip;
   transition: background .3s ease, color .3s ease;
 }
 
@@ -94,7 +100,8 @@ body {
   transition: color .2s ease;
 }
 
-.site-links a:hover { color: #0f7266; }
+.site-links a:hover,
+.site-links a.is-active { color: #0f7266; }
 
 .site-actions {
   display: flex;
@@ -179,7 +186,8 @@ body[data-theme="dark"] .site-mark {
   border: 1px solid #b8def02e;
 }
 
-body[data-theme="dark"] .site-links a:hover { color: #63c8b6; }
+body[data-theme="dark"] .site-links a:hover,
+body[data-theme="dark"] .site-links a.is-active { color: #63c8b6; }
 body[data-theme="dark"] .theme-toggle { color: #9db2c1; }
 body[data-theme="dark"] .theme-toggle:hover { background: #102a46; color: #f4f8fb; }
 body[data-theme="dark"] .site-signin { color: #9db2c1; }
@@ -205,7 +213,7 @@ body[data-theme="dark"] .site-cta:hover {
   grid-template-rows: 1fr auto;
   gap: 1rem 3vw;
   align-items: center;
-  padding: 6vh max(6vw, calc((100% - 1280px) / 2)) 4vh;
+  padding: max(96px, 8vh) max(6vw, calc((100% - 1280px) / 2)) 4vh;
   background: rgb(255 255 255 / 86%);
   backdrop-filter: blur(14px);
   color: #101827;
@@ -234,7 +242,11 @@ body[data-theme="dark"] .hero {
   color: #f4f8fb;
 }
 
-body[data-theme="dark"] .hero h1 em { background: linear-gradient(100deg, var(--accent) 30%, #fff); }
+body[data-theme="dark"] .hero h1 em {
+  color: var(--accent);
+  background: none;
+  background-clip: border-box;
+}
 body[data-theme="dark"] .h-lead { color: #d5dbe8; }
 body[data-theme="dark"] .h-support { color: #c4cfdf; }
 body[data-theme="dark"] .h-buttons a { color: #f4f8fb; }
@@ -261,9 +273,7 @@ body[data-theme="dark"] .h-stage img { filter: brightness(0) invert(1); }
   display: block;
   margin-top: .1em;
   padding-bottom: .08em;
-  background: linear-gradient(100deg, #739c00 30%, #101827);
-  background-clip: text;
-  color: transparent;
+  color: color-mix(in srgb, var(--accent) 68%, #101827);
   font-style: normal;
   transition: color .6s ease;
 }
@@ -458,96 +468,173 @@ body[data-theme="dark"] .divisions {
   color: #eaf6fb;
 }
 
-body[data-theme="dark"] .division-stage {
-  background: color-mix(in srgb, var(--division-color) 14%, #071b36);
-}
-
 .division-stage {
   position: sticky;
   top: 0;
   height: 100vh;
   height: 100svh;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3vw;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 4vw, 5rem);
   align-items: center;
-  padding: 0 6vw;
-  background: color-mix(in srgb, var(--division-color) 10%, #eaf6fb);
+  padding: 74px max(6vw, calc((100% - 1280px) / 2)) 0;
+  background:
+    radial-gradient(40% 50% at 28% 52%, color-mix(in srgb, var(--division-color) 16%, transparent), transparent),
+    color-mix(in srgb, var(--division-color) 7%, #f6fafb);
   transition: background .5s ease;
+}
+
+body[data-theme="dark"] .division-stage {
+  background:
+    radial-gradient(40% 50% at 28% 52%, color-mix(in srgb, var(--division-color) 20%, transparent), transparent),
+    color-mix(in srgb, var(--division-color) 11%, #071b36);
 }
 
 .division-stage canvas {
   width: 100%;
+  max-width: 560px;
+  justify-self: center;
   aspect-ratio: 1;
-  transform: scaleX(1.15);
+  transform: scaleX(1.08);
   transform-origin: center;
 }
 
 .division-copy { min-width: 0; }
 
+.division-kicker {
+  margin: 0 0 .9rem;
+  color: var(--division-color);
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+@keyframes division-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .division-name {
-  margin: 0 0 1.2rem;
+  margin: 0 0 1.1rem;
   color: var(--division-color);
   font-family: var(--font-sora), system-ui, sans-serif;
-  font-size: clamp(2rem, 5vw, 4rem);
+  font-size: clamp(2.1rem, 4.6vw, 3.85rem);
   font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -.03em;
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  animation: division-fade-up .35s ease;
 }
 
 .division-text {
   max-width: 34rem;
-  margin: 0 0 1.2rem;
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.55;
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.65;
+  color: #334155;
+  animation: division-fade-up .4s ease;
+}
+
+body[data-theme="dark"] .division-text {
+  color: #cbd5e1;
 }
 
 .division-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: .4rem;
+  gap: .45rem;
 }
 
 .division-tabs button {
-  width: 34px;
-  height: 12px;
+  width: 30px;
+  height: 10px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 999px;
   background: var(--division-dot);
   cursor: pointer;
-  opacity: .3;
+  opacity: .28;
+  transition: width .25s ease, opacity .25s ease, transform .2s ease;
 }
 
-.division-tabs button[aria-pressed="true"] { opacity: 1; }
+.division-tabs button:hover { opacity: .65; }
+.division-tabs button[aria-pressed="true"] { width: 52px; opacity: 1; }
+
+.division-hint {
+  margin: 1rem 0 0;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: .76rem;
+  color: #64748b;
+}
+
+body[data-theme="dark"] .division-hint {
+  color: #8ea5bc;
+}
 
 .alumni-section {
-  padding: 11vh 6vw;
-  background: #0a1f44;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5rem, 10vw, 7.5rem) max(6vw, 24px);
+  background:
+    radial-gradient(50% 45% at 50% 18%, rgb(15 114 102 / 22%), transparent 70%),
+    #0a1f44;
   color: #eaf6fb;
 }
 
-.alumni-section h2 {
-  margin: 0 0 1.2rem;
-  font-family: var(--font-sora), system-ui, sans-serif;
-  font-size: clamp(2rem, 5vw, 4rem);
-  line-height: 1.05;
-  letter-spacing: -.03em;
+.alumni-inner {
+  max-width: 1120px;
+  margin: 0 auto;
 }
 
-.alumni-section > p {
+.alumni-header {
+  max-width: 680px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.alumni-eyebrow {
+  display: inline-block;
+  margin: 0 0 .9rem;
+  padding: .35rem .9rem;
+  border: 1px solid rgb(114 181 213 / 35%);
+  border-radius: 999px;
+  background: rgb(114 181 213 / 10%);
+  color: #8fd3f0;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.alumni-section h2 {
+  margin: 0 0 .85rem;
+  font-family: var(--font-sora), system-ui, sans-serif;
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.alumni-lead {
   margin: 0;
+  color: #b7c9dc;
+  font-size: clamp(.98rem, 1.2vw, 1.1rem);
 }
 
 .alumni-map {
   position: relative;
   max-width: 1000px;
-  margin: 2rem auto;
+  margin: 0 auto 2rem;
 }
 
 .alumni-map svg {
   display: block;
   width: 100%;
+  filter: drop-shadow(0 20px 50px rgb(0 0 0 / 28%));
 }
 
 .alumni-map path {
@@ -565,7 +652,10 @@ body[data-theme="dark"] .division-stage {
   border-radius: 50%;
   background: radial-gradient(#f2f25c 22%, transparent 28%);
   cursor: pointer;
+  transition: transform .2s ease;
 }
+
+.alumni-map button:hover { transform: scale(1.2); }
 
 .alumni-map button::after {
   content: "";
@@ -587,10 +677,67 @@ body[data-theme="dark"] .division-stage {
   to { transform: scale(2.4); opacity: 0; }
 }
 
-.alumni-who {
-  min-height: 4rem;
-  text-align: center;
-  font-size: 1.3rem;
+.alumni-spotlight {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .85rem 1.45rem;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 7%);
+  backdrop-filter: blur(10px);
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+}
+
+.alumni-spotlight-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f2f25c;
+  box-shadow: 0 0 12px #f2f25c;
+  flex: none;
+}
+
+.alumni-spotlight strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.alumni-spotlight-sep { color: #7e97b3; }
+.alumni-spotlight-city { color: #8fd3f0; font-weight: 500; }
+
+.alumni-cities {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+}
+
+.alumni-cities button {
+  padding: .42rem .95rem;
+  border: 1px solid rgb(184 222 240 / 22%);
+  border-radius: 999px;
+  background: transparent;
+  color: #c2d4e6;
+  font: 500 .86rem var(--font-instrument), system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+
+.alumni-cities button:hover {
+  border-color: rgb(242 242 92 / 55%);
+  color: #fff;
+}
+
+.alumni-cities button.is-active {
+  border-color: #f2f25c;
+  background: rgb(242 242 92 / 14%);
+  color: #fff;
 }
 
 .h-stats {
@@ -618,11 +765,15 @@ body[data-theme="dark"] .division-stage {
 }
 
 .h-stats strong {
-  color: var(--accent);
+  color: #5c7d00;
   font-family: var(--font-sora), system-ui, sans-serif;
   font-size: clamp(1.8rem, 3.4vw, 3rem);
   font-variant-numeric: tabular-nums;
   font-weight: 800;
+}
+
+body[data-theme="dark"] .h-stats strong {
+  color: var(--accent);
 }
 
 .hero a:focus-visible,
@@ -704,7 +855,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .division-stage {
     grid-template-columns: 1fr;
     align-content: center;
-    gap: .5rem;
+    gap: .85rem;
+    padding: 76px 20px 24px;
   }
 
   .division-stage canvas {
@@ -714,10 +866,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
     transform: none;
   }
 
-  .division-text { font-size: .95rem; }
+  .division-kicker { margin-bottom: .45rem; font-size: .72rem; }
+  .division-name { margin-bottom: .55rem; }
+  .division-text { font-size: .95rem; margin-bottom: 1rem; }
+  .division-hint { font-size: .7rem; }
 
-  .alumni-section { padding-block: 8vh; }
+  .alumni-section { padding-block: 4.5rem; }
+  .alumni-header { margin-bottom: 1.75rem; }
+  .alumni-map { margin-bottom: 1.5rem; }
   .alumni-map button { width: 24px; height: 24px; margin: -12px; }
+  .alumni-spotlight { padding: .7rem 1.1rem; font-size: .95rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

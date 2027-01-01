@@ -197,20 +197,25 @@ export default function Divisions() {
       <div className="division-stage">
         <canvas ref={canvasRef} aria-hidden="true" />
         <div className="division-copy">
-          <h2 className="division-name">{division.name}</h2>
-          <p className="division-text">{division.text}</p>
+          <p className="division-kicker">
+            0{activeIndex + 1} / 0{divisions.length} · Division
+          </p>
+          <h2 key={`title-${activeIndex}`} className="division-name">{division.name}</h2>
+          <p key={`text-${activeIndex}`} className="division-text">{division.text}</p>
           <div className="division-tabs" role="tablist" aria-label="CSEC ASTU divisions">
             {divisions.map((item, index) => (
               <button
                 key={item.name}
                 type="button"
                 aria-label={item.name}
+                title={item.name}
                 aria-pressed={activeIndex === index}
                 style={{ "--division-dot": item.color } as CSSProperties}
                 onClick={() => jumpToDivision(index)}
               />
             ))}
           </div>
+          <p className="division-hint">Scroll or select a bar to explore divisions</p>
         </div>
       </div>
     </section>
