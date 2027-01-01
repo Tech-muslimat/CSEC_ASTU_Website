@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { API_BASE } from "@/lib/api";
+import type { PublicContentResponse } from "@/types/cms";
 
 type Division = {
   name: string;
@@ -103,8 +105,38 @@ function drawRing(context: CanvasRenderingContext2D, x: number, y: number, radiu
 export default function Divisions() {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [divisionItems, setDivisionItems] = useState<Division[]>(divisions);
   const [activeIndex, setActiveIndex] = useState(0);
   const activeRef = useRef(0);
+
+  useEffect(() => {
+    let mounted = true;
+    fetch(`${API_BASE}/api/public/content`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: PublicContentResponse | null) => {
+        if (!mounted || !data?.divisions?.length) return;
+        setDivisionItems(
+          data.divisions.map((item, idx) => {
+            const match =
+              divisions.find((d) => d.name.toLowerCase() === item.name.toLowerCase()) ??
+              divisions[idx % divisions.length]!;
+            return {
+              name: item.name,
+              color: item.color || match.color,
+              text: item.description,
+              tags: item.tags?.length ? item.tags : match.tags,
+              symbol: match.symbol,
+            };
+          }),
+        );
+      })
+      .catch(() => {
+        // Fallback silently to bundled divisions when backend is unavailable
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -194,11 +226,12 @@ export default function Divisions() {
   const jumpToDivision = (index: number) => {
     const section = sectionRef.current;
     if (!section) return;
-    const step = (section.offsetHeight - window.innerHeight) / divisions.length;
+    const step = (section.offsetHeight - window.innerHeight) / divisionItems.length;
     window.scrollTo({ top: section.offsetTop + step * (index + 0.5), behavior: "smooth" });
   };
 
-  const division = divisions[activeIndex];
+  const safeIndex = Math.min(activeIndex, divisionItems.length - 1);
+  const division = divisionItems[safeIndex] ?? divisions[0]!;
 
   return (
     <div id="divisions" className="divisions-wrap">
@@ -211,23 +244,23 @@ export default function Divisions() {
         <canvas ref={canvasRef} aria-hidden="true" />
         <div className="division-copy">
           <p className="division-kicker">
-            0{activeIndex + 1} / 0{divisions.length} · Division
+            0{safeIndex + 1} / 0{divisionItems.length} · Division
           </p>
-          <h2 key={`title-${activeIndex}`} className="division-name">{division.name}</h2>
-          <p key={`text-${activeIndex}`} className="division-text">{division.text}</p>
-          <div key={`tags-${activeIndex}`} className="division-tags" aria-label={`${division.name} focus areas`}>
+          <h2 key={`title-${safeIndex}`} className="division-name">{division.name}</h2>
+          <p key={`text-${safeIndex}`} className="division-text">{division.text}</p>
+          <div key={`tags-${safeIndex}`} className="division-tags" aria-label={`${division.name} focus areas`}>
             {division.tags.map((tag) => (
               <span key={tag}>{tag}</span>
             ))}
           </div>
           <div className="division-tabs" role="tablist" aria-label="CSEC ASTU divisions">
-            {divisions.map((item, index) => (
+            {divisionItems.map((item, index) => (
               <button
                 key={item.name}
                 type="button"
                 aria-label={item.name}
                 title={item.name}
-                aria-pressed={activeIndex === index}
+                aria-pressed={safeIndex === index}
                 style={{ "--division-dot": item.color } as CSSProperties}
                 onClick={() => jumpToDivision(index)}
               />

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { API_BASE, resolveImageUrl } from "@/lib/api";
+import type { PublicContentResponse } from "@/types/cms";
 import styles from "./Timeline.module.css";
 
 type Milestone = {
@@ -79,8 +81,36 @@ export default function Timeline() {
   const ticksRef = useRef<SVGCircleElement>(null);
   const numRefs = useRef<(HTMLDivElement | null)[]>([]);
 
+  const [milestones, setMilestones] = useState<Milestone[]>(MILESTONES);
   const [active, setActive] = useState(0);
   const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+    fetch(`${API_BASE}/api/public/content`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: PublicContentResponse | null) => {
+        if (!mounted || !data?.timeline?.length) return;
+        setMilestones(
+          data.timeline.map((m) => ({
+            step: m.step,
+            label: m.label,
+            kicker: m.year ? `${m.year} · ${m.label}` : `${m.step} / 0${data.timeline.length} · ${m.label}`,
+            title: m.title,
+            description: m.description,
+            tags: [m.tags[0] ?? m.label, m.tags[1] ?? "CSEC ASTU"] as [string, string],
+            image: resolveImageUrl(m.image) || "/timeline/01-beginning.jpg",
+            alt: m.title,
+          })),
+        );
+      })
+      .catch(() => {
+        // Fallback silently to bundled timeline milestones if backend is unavailable
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -206,7 +236,7 @@ export default function Timeline() {
                 <circle cx="449" r="11" fill="var(--teal)" />
               </g>
             </svg>
-            {MILESTONES.map((milestone, i) => (
+            {milestones.map((milestone, i) => (
               <div
                 key={milestone.step}
                 className={styles.num}
@@ -221,7 +251,7 @@ export default function Timeline() {
           </div>
 
           <div className={styles.main}>
-            {MILESTONES.map((milestone, i) => (
+            {milestones.map((milestone, i) => (
               <section
                 key={milestone.step}
                 className={`${styles.panel}${active === i ? ` ${styles.panelOn}` : ""}`}
@@ -291,7 +321,7 @@ export default function Timeline() {
             ))}
 
             <div className={`${styles.bars} ${styles.mono}`}>
-              {MILESTONES.map((milestone, i) => (
+              {milestones.map((milestone, i) => (
                 <button
                   key={milestone.step}
                   type="button"

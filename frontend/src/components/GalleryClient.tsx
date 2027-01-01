@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { API_BASE, resolveImageUrl } from "@/lib/api";
+import type { PublicContentResponse } from "@/types/cms";
 import styles from "./Gallery.module.css";
 
 type Category = "All" | "Community" | "Workshops" | "Events";
@@ -68,13 +70,39 @@ const ITEMS: GalleryItem[] = [
 ];
 
 export default function GalleryClient() {
+  const [items, setItems] = useState<GalleryItem[]>(ITEMS);
   const [category, setCategory] = useState<Category>("All");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
+  useEffect(() => {
+    let active = true;
+    fetch(`${API_BASE}/api/public/content`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: PublicContentResponse | null) => {
+        if (!active || !data?.gallery?.length) return;
+        setItems(
+          data.gallery.map((g) => ({
+            id: g.id,
+            title: g.title,
+            category: g.category,
+            caption: g.description,
+            src: resolveImageUrl(g.imageUrl),
+            alt: g.title,
+          })),
+        );
+      })
+      .catch(() => {
+        // Fallback silently to bundled gallery items if backend is unavailable
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const filtered =
     category === "All"
-      ? ITEMS
-      : ITEMS.filter((item) => item.category === category);
+      ? items
+      : items.filter((item) => item.category === category);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
