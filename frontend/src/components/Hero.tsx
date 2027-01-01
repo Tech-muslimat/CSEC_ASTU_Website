@@ -313,12 +313,11 @@ export default function Hero() {
   return (
     <section id="hero" ref={heroRef} className="hero">
       <div className="hero-copy">
-        <p className="h-where">CSEC ASTU, Adama Science and Technology University</p>
-        <h1>We turn ideas into <em>working technology.</em></h1>
-        <p className="h-lead">A student community building software, data and security projects. Bring us your problem.</p>
+        <h1>Where <em>ASTU’s engineers are made.</em></h1>
+        <p className="h-lead">Computer science and engineering club, now in its 12th year. 140+ active members and 500+ over the years.</p>
+        <p className="h-support">We host ETCPC, Ethiopia’s ICPC pathway contest, and our members include ICPC finalists and hackathon winners.</p>
         <div className="h-buttons">
-          <a href="#partner">Work with us</a>
-          <a href="#record">See our record</a>
+          <a href="mailto:csec@astu.edu.et">Partner with us</a>
         </div>
       </div>
 
