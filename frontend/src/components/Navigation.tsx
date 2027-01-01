@@ -1,6 +1,7 @@
 "use client";
 
 import { startTransition, useEffect, useState } from "react";
+import { Moon, Sun } from "lucide-react";
 
 type Theme = "light" | "dark";
 
@@ -17,7 +18,7 @@ export default function Navigation() {
     document.documentElement.dataset.theme = initialTheme;
     document.body.dataset.theme = initialTheme;
 
-    const handleScroll = () => setScrolled(window.scrollY > 24);
+    const handleScroll = () => setScrolled(window.scrollY > 12);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -34,17 +35,36 @@ export default function Navigation() {
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <nav className="site-nav" aria-label="Primary navigation">
-        <a className="site-brand" href="#hero">CSEC ASTU</a>
+        <a className="site-brand" href="#hero">
+          <span className="site-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="4" y="4" width="3" height="12" rx="1.5" fill="#fff" />
+              <path d="M12.5 4L16 4L10.5 16L7 16L12.5 4Z" fill="#0f7266" />
+            </svg>
+          </span>
+          <span>CSEC ASTU</span>
+        </a>
+
         <div className="site-links">
           <a href="#hero">Home</a>
           <a href="#divisions">Divisions</a>
           <a href="#alumni">Alumni</a>
           <a href="#timeline">Timeline</a>
         </div>
-        <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
-          <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
-          {theme === "dark" ? "Light" : "Dark"}
-        </button>
+
+        <div className="site-actions">
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          >
+            {theme === "dark" ? <Sun size={18} strokeWidth={1.75} /> : <Moon size={18} strokeWidth={1.75} />}
+          </button>
+          <a className="site-signin" href="mailto:csec@astu.edu.et">Contact</a>
+          <a className="site-cta" href="mailto:csec@astu.edu.et">Partner with us</a>
+        </div>
       </nav>
     </header>
   );
