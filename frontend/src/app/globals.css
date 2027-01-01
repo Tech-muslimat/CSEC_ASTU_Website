@@ -543,16 +543,16 @@ body[data-theme="dark"] .divisions-wrap {
 .section-intro-head {
   max-width: 760px;
   margin: 0 auto;
-  padding: clamp(4.5rem, 8vw, 6.5rem) 24px clamp(1.5rem, 3vw, 2.5rem);
+  padding: 1.75rem 24px 0.9rem;
   text-align: center;
 }
 
 .section-intro-eyebrow {
-  margin: 0 0 .75rem;
+  margin: 0 0 .25rem;
   color: #0f7266;
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
-  font-size: .72rem;
-  font-weight: 500;
+  font-size: .68rem;
+  font-weight: 600;
   letter-spacing: .1em;
   text-transform: uppercase;
 }
@@ -563,13 +563,17 @@ body[data-theme="dark"] .section-intro-eyebrow {
 
 .section-intro-title {
   margin: 0;
-  font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
-  font-size: clamp(1.85rem, 3vw, 2.5rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -.025em;
-  color: inherit;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: clamp(.92rem, 1.2vw, 1.05rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  color: #425066;
   text-wrap: balance;
+}
+
+body[data-theme="dark"] .section-intro-title {
+  color: #b7c9dc;
 }
 
 .divisions {
