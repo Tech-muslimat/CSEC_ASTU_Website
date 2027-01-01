@@ -1,63 +1,77 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import styles from "./Timeline.module.css";
 
-const STEP_NAMES = ["Read", "Split", "Write", "Run", "Finish"] as const;
+type Milestone = {
+  step: string;
+  label: string;
+  kicker: string;
+  title: string;
+  description: string;
+  tags: [string, string];
+  image: string;
+  alt: string;
+};
 
-const WIDTH_OPTIONS = [724, 560, 300] as const;
-
-const SPLIT_LAYERS = [
-  { name: "Header", lines: 36, dark: false },
-  { name: "Hero", lines: 96, dark: false },
-  { name: "Features", lines: 124, dark: false },
-  { name: "Specimen", lines: 152, dark: true },
-  { name: "Footer", lines: 48, dark: true },
-] as const;
-
-const CODE_SOURCES = {
-  "Hero.tsx": `import { LinkForm } from "./LinkForm";
-
-export function Hero() {
-  return (
-    <section className="mx-auto max-w-6xl px-6">
-      <h1 className="text-[64px] font-bold">
-        Turn any page into code
-      </h1>
-      <LinkForm />
-    </section>
-  );
-}`,
-  "page.tsx": `import { Hero } from "@/components/Hero/Hero";
-
-export default function Page() {
-  return <Hero />;
-}`,
-  "TOUR.md": `# Tour
-
-1. app/ holds the routes.
-2. components/ holds one folder per section.
-3. public/ holds images and fonts.`,
-} as const;
-
-type CodeFile = keyof typeof CODE_SOURCES;
-
-const CHECK_ROUTES = [
-  "/",
-  "/explore",
-  "/styles",
-  "/tools",
-  "/learn",
-  "/pricing",
-  "/about",
+const MILESTONES: Milestone[] = [
+  {
+    step: "01",
+    label: "Beginning",
+    kicker: "01 / 05 · Beginning",
+    title: "The Beginning",
+    description:
+      "CSEC ASTU was established with a vision to create a community where students could explore technology, share knowledge, and grow together.",
+    tags: ["Shared vision", "Student-led"],
+    image: "/timeline/01-beginning.jpg",
+    alt: "Students gathering around laptops in a campus study room at the beginning of CSEC ASTU",
+  },
+  {
+    step: "02",
+    label: "Community",
+    kicker: "02 / 05 · Community",
+    title: "Building the Community",
+    description:
+      "The community grew by bringing together passionate students interested in programming, technology, problem-solving, and collaboration.",
+    tags: ["Problem-solving", "Collaboration"],
+    image: "/timeline/02-community.jpg",
+    alt: "CSEC ASTU members collaborating around laptops and a whiteboard during a peer learning session",
+  },
+  {
+    step: "03",
+    label: "Horizons",
+    kicker: "03 / 05 · Horizons",
+    title: "Expanding Our Horizons",
+    description:
+      "CSEC ASTU expanded its activities into specialized divisions, including Competitive Programming, Development, Cybersecurity, Data Science, Capacity Building, Blockchain, and Social Media.",
+    tags: ["7 divisions", "Specialized tracks"],
+    image: "/timeline/03-horizons.jpg",
+    alt: "Students participating in specialized technology workshops across multiple divisions",
+  },
+  {
+    step: "04",
+    label: "Action",
+    kicker: "04 / 05 · Action",
+    title: "Turning Knowledge Into Action",
+    description:
+      "Through practical projects, technical workshops, competitions, and collaborative initiatives, members began transforming their knowledge into real-world skills and innovative solutions.",
+    tags: ["Practical projects", "Competitions"],
+    image: "/timeline/04-action.jpg",
+    alt: "Teams of students focused on solving problems together during a programming competition",
+  },
+  {
+    step: "05",
+    label: "Continues",
+    kicker: "05 / 05 · Continues",
+    title: "The Journey Continues",
+    description:
+      "CSEC ASTU continues to empower students, build technical talent, encourage innovation, and shape the next generation of technology leaders.",
+    tags: ["Innovation", "Future leaders"],
+    image: "/timeline/05-continues.jpg",
+    alt: "CSEC ASTU student leaders and members standing together looking toward the future",
+  },
 ];
-
-function formatNumbered(source: string) {
-  return source
-    .split("\n")
-    .map((line, i) => `${String(i + 1).padStart(2)}   ${line}`)
-    .join("\n");
-}
 
 export default function Timeline() {
   const trackRef = useRef<HTMLElement>(null);
@@ -67,13 +81,6 @@ export default function Timeline() {
 
   const [active, setActive] = useState(0);
   const [compact, setCompact] = useState(false);
-
-  // Interactive panel state
-  const [shotWidth, setShotWidth] = useState<number>(560);
-  const [hotLayer, setHotLayer] = useState<number | null>(null);
-  const [selectedFile, setSelectedFile] = useState<CodeFile>("Hero.tsx");
-  const [headline, setHeadline] = useState("Turn any page into code");
-  const [copyLabel, setCopyLabel] = useState("Copy");
 
   useEffect(() => {
     const track = trackRef.current;
@@ -167,15 +174,6 @@ export default function Timeline() {
     });
   };
 
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText("claude\nbuild it\nnpm run check");
-      setCopyLabel("Copied");
-    } catch {
-      setCopyLabel("Select to copy");
-    }
-  };
-
   return (
     <section
       id="timeline"
@@ -204,273 +202,94 @@ export default function Timeline() {
                 <circle cx="449" r="11" fill="var(--teal)" />
               </g>
             </svg>
-            {STEP_NAMES.map((name, i) => (
+            {MILESTONES.map((milestone, i) => (
               <div
-                key={name}
+                key={milestone.step}
                 className={styles.num}
                 ref={(el) => {
                   numRefs.current[i] = el;
                 }}
               >
-                0{i + 1}
-                <small>{name}</small>
+                {milestone.step}
+                <small>{milestone.label}</small>
               </div>
             ))}
           </div>
 
           <div className={styles.main}>
-            {/* 01 Read */}
-            <section
-              className={`${styles.panel}${active === 0 ? ` ${styles.panelOn}` : ""}`}
-              aria-hidden={active !== 0}
-            >
-              <div className={`${styles.kick} ${styles.mono}`}>01 / 05 · Read</div>
-              <h2 className={styles.title}>Drop in a URL.</h2>
-              <p className={styles.sub}>One public page, or the full site.</p>
-              <div className={styles.tags}>
-                <span className={styles.tag}>Phone, tablet, desktop</span>
-                <span className={styles.tag}>Single page or all pages</span>
-              </div>
-              <div className={styles.body}>
-                <div className={`${styles.seg} ${styles.mono}`}>
-                  {WIDTH_OPTIONS.map((w) => (
-                    <button
-                      key={w}
-                      type="button"
-                      className={shotWidth === w ? styles.segOn : undefined}
-                      onClick={() => setShotWidth(w)}
-                    >
-                      {w === 724 ? "1440px" : w === 560 ? "1024px" : "390px"}
-                    </button>
+            {MILESTONES.map((milestone, i) => (
+              <section
+                key={milestone.step}
+                className={`${styles.panel}${active === i ? ` ${styles.panelOn}` : ""}`}
+                aria-hidden={active !== i}
+              >
+                <div className={`${styles.kick} ${styles.mono}`}>{milestone.kicker}</div>
+                <h2 className={styles.title}>{milestone.title}</h2>
+                <p className={styles.sub}>CSEC ASTU</p>
+                <div className={styles.tags}>
+                  {milestone.tags.map((tag) => (
+                    <span key={tag} className={styles.tag}>
+                      {tag}
+                    </span>
                   ))}
                 </div>
-                <span className={`${styles.live} ${styles.mono}`}>Reading · live</span>
-                <div className={styles.canvas}>
-                  <div className={styles.shot} style={{ width: `${shotWidth}px` }}>
-                    <div className={styles.mini}>
-                      <nav>
-                        <span>◩ tracer</span>
-                        <span>＋ Create</span>
-                      </nav>
-                      <p>SAMPLE PAGE</p>
-                      <h3>
-                        Turn any page
-                        <br />
-                        into tidy<em>starter code.</em>
-                      </h3>
-                    </div>
-                  </div>
-                  <span className={`${styles.chip} ${styles.mono}`} style={{ top: "44%" }}>
-                    h1 · 44/48 · 800
-                  </span>
-                  <span
-                    className={`${styles.chip} ${styles.mono}`}
-                    style={{ top: "61%", animationDelay: "-1s" }}
+                <div className={styles.body}>
+                  <div
+                    className={styles.card}
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: compact ? "1fr" : "1.15fr 1fr",
+                      gridTemplateRows: compact ? "58% 42%" : "1fr",
+                      width: "100%",
+                      height: "100%",
+                    }}
                   >
-                    gap 20
-                  </span>
-                  <span
-                    className={`${styles.chip} ${styles.mono}`}
-                    style={{ top: "78%", animationDelay: "-2s" }}
-                  >
-                    2 columns
-                  </span>
-                </div>
-              </div>
-            </section>
-
-            {/* 02 Split */}
-            <section
-              className={`${styles.panel}${active === 1 ? ` ${styles.panelOn}` : ""}`}
-              aria-hidden={active !== 1}
-            >
-              <div className={`${styles.kick} ${styles.mono}`}>02 / 05 · Split</div>
-              <h2 className={styles.title}>Tidy components you can change.</h2>
-              <p className={styles.sub}>Each section gets its own file.</p>
-              <div className={styles.tags}>
-                <span className={styles.tag}>Next.js</span>
-                <span className={styles.tag}>Tailwind</span>
-              </div>
-              <div className={styles.body}>
-                <div className={`${styles.iso} ${styles.card}`}>
-                  {SPLIT_LAYERS.map((layer, i) => (
                     <div
-                      key={layer.name}
-                      className={`${styles.layer}${layer.dark ? ` ${styles.layerDark}` : ""}${hotLayer === i ? ` ${styles.layerHot}` : ""}`}
-                      style={{ top: `${20 + i * 58}px`, zIndex: 5 - i }}
+                      style={{
+                        position: "relative",
+                        width: "100%",
+                        height: "100%",
+                        background: "var(--soft)",
+                      }}
                     >
-                      <b>{layer.name}</b>
-                      <i />
-                      <i style={{ width: "45%" }} />
+                      <Image
+                        src={milestone.image}
+                        alt={milestone.alt}
+                        fill
+                        sizes="(max-width: 1000px) 100vw, 560px"
+                        style={{ objectFit: "cover" }}
+                      />
                     </div>
-                  ))}
-                </div>
-                <div className={`${styles.files} ${styles.mono}`}>
-                  <div>▱ components/</div>
-                  {SPLIT_LAYERS.map((layer, i) => (
-                    <button
-                      key={layer.name}
-                      type="button"
-                      onMouseEnter={() => setHotLayer(i)}
-                      onFocus={() => setHotLayer(i)}
-                      onClick={() => setHotLayer(i)}
+                    <div
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "center",
+                        padding: compact ? "16px 20px" : "32px 38px",
+                        borderLeft: compact ? "none" : "1px solid var(--line)",
+                        borderTop: compact ? "1px solid var(--line)" : "none",
+                      }}
                     >
-                      <span>
-                        {layer.name}/{layer.name}.tsx
-                      </span>
-                      <span>{layer.lines} lines</span>
-                    </button>
-                  ))}
-                  <p>Point at a file to see its part of the page.</p>
-                </div>
-              </div>
-            </section>
-
-            {/* 03 Write */}
-            <section
-              className={`${styles.panel}${active === 2 ? ` ${styles.panelOn}` : ""}`}
-              aria-hidden={active !== 2}
-            >
-              <div className={`${styles.kick} ${styles.mono}`}>03 / 05 · Write</div>
-              <h2 className={styles.title}>Code that makes sense.</h2>
-              <p className={styles.sub}>Plus notes on how the page fits together.</p>
-              <div className={styles.tags}>
-                <span className={styles.tag}>TOUR.md</span>
-                <span className={styles.tag}>CLAUDE.md</span>
-              </div>
-              <div className={`${styles.body} ${styles.card}`}>
-                <div className={`${styles.bar} ${styles.mono}`}>
-                  <i />
-                  <i />
-                  <i />
-                  <span>tracer-site/</span>
-                  <span className={styles.barRight}>read only</span>
-                </div>
-                <div className={`${styles.tree} ${styles.mono}`}>
-                  {["app/", "components/", "public/"].map((dir) => (
-                    <div key={dir} className={styles.treeDir}>
-                      ▱ {dir}
+                      <p
+                        style={{
+                          margin: 0,
+                          color: "var(--ink)",
+                          fontSize: compact ? "14px" : "21px",
+                          lineHeight: compact ? 1.5 : 1.6,
+                        }}
+                      >
+                        {milestone.description}
+                      </p>
                     </div>
-                  ))}
-                  {(Object.keys(CODE_SOURCES) as CodeFile[]).map((file) => (
-                    <button
-                      key={file}
-                      type="button"
-                      className={selectedFile === file ? styles.treeOn : undefined}
-                      onClick={() => setSelectedFile(file)}
-                    >
-                      {file}
-                    </button>
-                  ))}
-                </div>
-                <pre className={styles.code}>
-                  {formatNumbered(CODE_SOURCES[selectedFile])}
-                </pre>
-              </div>
-            </section>
-
-            {/* 04 Run */}
-            <section
-              className={`${styles.panel}${active === 3 ? ` ${styles.panelOn}` : ""}`}
-              aria-hidden={active !== 3}
-            >
-              <div className={`${styles.kick} ${styles.mono}`}>04 / 05 · Run</div>
-              <h2 className={styles.title}>Try it in the browser.</h2>
-              <p className={styles.sub}>Edit the headline and watch the preview change.</p>
-              <div className={styles.tags}>
-                <span className={styles.tag}>Demo sandbox</span>
-                <span className={styles.tag}>Nothing to install</span>
-              </div>
-              <div className={`${styles.body} ${styles.card}`}>
-                <div className={`${styles.bar} ${styles.mono}`}>
-                  <i />
-                  <i />
-                  <i />
-                  <span>tracer-site · sandbox</span>
-                  <span className={`${styles.barRight} ${styles.tag}`}>Live</span>
-                </div>
-                <div className={styles.half}>
-                  <pre>
-                    {`<section className="pt-20">\n  <h1>\n    `}
-                    <input
-                      className={styles.edit}
-                      aria-label="Headline"
-                      value={headline}
-                      maxLength={60}
-                      onChange={(e) => setHeadline(e.target.value)}
-                    />
-                    {`\n  </h1>\n  <LinkForm />\n</section>`}
-                  </pre>
-                </div>
-                <div className={styles.half}>
-                  <p className={styles.mono} style={{ color: "var(--mut)", marginBottom: "24px" }}>
-                    ▭ localhost:3000
-                  </p>
-                  <h3 className={styles.out}>{headline}</h3>
-                </div>
-              </div>
-            </section>
-
-            {/* 05 Finish */}
-            <section
-              className={`${styles.panel}${active === 4 ? ` ${styles.panelOn}` : ""}`}
-              aria-hidden={active !== 4}
-            >
-              <div className={`${styles.kick} ${styles.mono}`}>05 / 05 · Finish</div>
-              <h2 className={styles.title}>Finish it with Claude Code.</h2>
-              <p className={styles.sub}>Unzip, open the folder, say “build it”.</p>
-              <div className={styles.tags}>
-                <span className={styles.tag}>One zip</span>
-                <span className={styles.tag}>Sample output</span>
-              </div>
-              <div className={styles.body}>
-                <div className={`${styles.zip} ${styles.card}`}>
-                  <div className={styles.ico}>⤓</div>
-                  <b className={styles.mono} style={{ fontSize: "20px" }}>
-                    tracer-site.zip
-                  </b>
-                  <p style={{ color: "var(--mut)", marginTop: "8px" }}>
-                    4.6 MB · 14 pages · Next.js and Tailwind
-                  </p>
-                  <ul>
-                    <li>Ready to download when the build ends</li>
-                    <li>Every page checked at three widths</li>
-                    <li>Notes included for your coding agent</li>
-                  </ul>
-                </div>
-                <div className={`${styles.term} ${styles.card}`}>
-                  <div className={`${styles.bar} ${styles.mono}`}>
-                    <i />
-                    <i />
-                    <i />
-                    <span>~/tracer-site</span>
-                    <button
-                      type="button"
-                      className={`${styles.barRight} ${styles.tag}`}
-                      onClick={handleCopy}
-                    >
-                      {copyLabel}
-                    </button>
                   </div>
-                  <pre>
-                    <b>$</b> claude{"\n"}
-                    &gt; build it{"\n"}
-                    <b>$</b> npm run check{"\n"}
-                    {CHECK_ROUTES.map((route) => (
-                      <span key={route}>
-                        <b>✓</b>
-                        {`  ${route.padEnd(12)}390 · 1024 · 1440\n`}
-                      </span>
-                    ))}
-                  </pre>
                 </div>
-              </div>
-            </section>
+              </section>
+            ))}
 
             <div className={`${styles.bars} ${styles.mono}`}>
-              {STEP_NAMES.map((name, i) => (
+              {MILESTONES.map((milestone, i) => (
                 <button
-                  key={name}
+                  key={milestone.step}
                   type="button"
                   className={
                     i === active ? styles.barOn : i < active ? styles.barDone : undefined
@@ -478,11 +297,11 @@ export default function Timeline() {
                   aria-current={i === active ? true : undefined}
                   onClick={() => jumpToStep(i)}
                 >
-                  0{i + 1} {name}
+                  {milestone.step} {milestone.label}
                 </button>
               ))}
             </div>
-            <span className={styles.note}>Demo with sample content</span>
+            <span className={styles.note}>CSEC ASTU · Timeline</span>
           </div>
         </div>
       </div>
