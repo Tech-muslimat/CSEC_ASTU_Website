@@ -1,13 +1,25 @@
 "use client";
 
 import { startTransition, useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Moon, Sun } from "lucide-react";
 
 type Theme = "light" | "dark";
 
+const NAV_LINKS = [
+  { href: "/#hero", id: "hero", label: "Home", isRoute: false },
+  { href: "/#divisions", id: "divisions", label: "Divisions", isRoute: false },
+  { href: "/#alumni", id: "alumni", label: "Alumni", isRoute: false },
+  { href: "/#timeline", id: "timeline", label: "Timeline", isRoute: false },
+  { href: "/about", id: "about", label: "About", isRoute: true },
+] as const;
+
 export default function Navigation() {
+  const pathname = usePathname();
   const [theme, setTheme] = useState<Theme>("light");
   const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState<string>("hero");
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("csec-theme") as Theme | null;
@@ -24,6 +36,30 @@ export default function Navigation() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const sectionLinks = NAV_LINKS.filter((link) => !link.isRoute);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-35% 0px -50% 0px", threshold: [0, 0.25, 0.5] },
+    );
+
+    sectionLinks.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [pathname]);
+
   const toggleTheme = () => {
     const nextTheme: Theme = theme === "dark" ? "light" : "dark";
     setTheme(nextTheme);
@@ -35,7 +71,7 @@ export default function Navigation() {
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <nav className="site-nav" aria-label="Primary navigation">
-        <a className="site-brand" href="#hero">
+        <Link className="site-brand" href="/">
           <span className="site-mark" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
               <rect x="4" y="4" width="3" height="12" rx="1.5" fill="#fff" />
@@ -43,13 +79,24 @@ export default function Navigation() {
             </svg>
           </span>
           <span>CSEC ASTU</span>
-        </a>
+        </Link>
 
         <div className="site-links">
-          <a href="#hero">Home</a>
-          <a href="#divisions">Divisions</a>
-          <a href="#alumni">Alumni</a>
-          <a href="#timeline">Timeline</a>
+          {NAV_LINKS.map(({ href, id, label, isRoute }) => {
+            const isActive = isRoute
+              ? pathname === href
+              : pathname === "/" && activeId === id;
+            return (
+              <Link
+                key={id}
+                href={href}
+                className={isActive ? "is-active" : undefined}
+                aria-current={isActive ? (isRoute ? "page" : "location") : undefined}
+              >
+                {label}
+              </Link>
+            );
+          })}
         </div>
 
         <div className="site-actions">
