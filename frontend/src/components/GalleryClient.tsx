@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import { API_BASE, resolveImageUrl } from "@/lib/api";
 import type { PublicContentResponse } from "@/types/cms";
 import styles from "./Gallery.module.css";
@@ -129,6 +129,9 @@ export default function GalleryClient() {
     };
   }, [lightboxIndex, filtered.length]);
 
+  const showFeatured = category === "All" && filtered.length > 0;
+  const featuredItem = showFeatured ? filtered[0]! : null;
+  const gridItems = showFeatured ? filtered.slice(1) : filtered;
   const activeItem = lightboxIndex !== null ? filtered[lightboxIndex] : null;
 
   return (
@@ -136,35 +139,74 @@ export default function GalleryClient() {
       <div className={styles.container}>
         <div className={styles.filterRow}>
           <div className={styles.filters} role="group" aria-label="Filter gallery by category">
-            {CATEGORIES.map((item) => (
-              <button
-                key={item}
-                type="button"
-                aria-pressed={category === item}
-                className={`${styles.filterBtn}${category === item ? ` ${styles.filterBtnActive}` : ""}`}
-                onClick={() => {
-                  setCategory(item);
-                  setLightboxIndex(null);
-                }}
-              >
-                {item}
-              </button>
-            ))}
+            {CATEGORIES.map((cat) => {
+              const catCount =
+                cat === "All"
+                  ? items.length
+                  : items.filter((item) => item.category === cat).length;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  aria-pressed={category === cat}
+                  className={`${styles.filterBtn}${category === cat ? ` ${styles.filterBtnActive}` : ""}`}
+                  onClick={() => {
+                    setCategory(cat);
+                    setLightboxIndex(null);
+                  }}
+                >
+                  <span>{cat}</span>
+                  <span className={styles.filterCount}>{catCount}</span>
+                </button>
+              );
+            })}
           </div>
           <p className={styles.count}>
             {String(filtered.length).padStart(2, "0")} {filtered.length === 1 ? "photo" : "photos"}
           </p>
         </div>
 
+        {featuredItem && (
+          <button
+            type="button"
+            className={styles.featuredCard}
+            onClick={() => setLightboxIndex(0)}
+            aria-label={`Open ${featuredItem.title}`}
+          >
+            <div className={styles.featuredMedia}>
+              <Image
+                src={featuredItem.src}
+                alt={featuredItem.alt}
+                fill
+                priority
+                sizes="(max-width: 860px) 100vw, 680px"
+                className={styles.image}
+              />
+              <span className={styles.zoomHint} aria-hidden="true">
+                <Maximize2 size={14} />
+              </span>
+            </div>
+            <div className={styles.featuredBody}>
+              <span className={styles.featuredTag}>{featuredItem.category}</span>
+              <h2 className={styles.featuredTitle}>{featuredItem.title}</h2>
+              <p className={styles.featuredCaption}>{featuredItem.caption}</p>
+              <span className={styles.featuredCta}>
+                View full photo
+                <ArrowRight size={15} aria-hidden="true" />
+              </span>
+            </div>
+          </button>
+        )}
+
         <div className={styles.grid}>
-          {filtered.map((item, index) => {
-            const isFeatured = category === "All" && index === 0;
+          {gridItems.map((item, idx) => {
+            const actualIndex = showFeatured ? idx + 1 : idx;
             return (
               <button
                 key={item.id}
                 type="button"
-                className={`${styles.card}${isFeatured ? ` ${styles.cardFeatured}` : ""}`}
-                onClick={() => setLightboxIndex(index)}
+                className={styles.card}
+                onClick={() => setLightboxIndex(actualIndex)}
                 aria-label={`Open ${item.title}`}
               >
                 <div className={styles.media}>
@@ -172,19 +214,20 @@ export default function GalleryClient() {
                     src={item.src}
                     alt={item.alt}
                     fill
-                    sizes={
-                      isFeatured
-                        ? "(max-width: 640px) 100vw, (max-width: 960px) 100vw, 760px"
-                        : "(max-width: 640px) 100vw, (max-width: 960px) 50vw, 380px"
-                    }
+                    sizes="(max-width: 640px) 100vw, 560px"
                     className={styles.image}
                   />
+                  <span className={styles.zoomHint} aria-hidden="true">
+                    <Maximize2 size={14} />
+                  </span>
                 </div>
-                <div className={styles.cardMeta}>
-                  <h2 className={styles.cardTitle}>{item.title}</h2>
-                  <span className={styles.cardTag}>{item.category}</span>
+                <div className={styles.cardBody}>
+                  <div className={styles.cardMeta}>
+                    <h2 className={styles.cardTitle}>{item.title}</h2>
+                    <span className={styles.cardTag}>{item.category}</span>
+                  </div>
+                  <p className={styles.cardCaption}>{item.caption}</p>
                 </div>
-                <p className={styles.cardCaption}>{item.caption}</p>
               </button>
             );
           })}
@@ -194,12 +237,12 @@ export default function GalleryClient() {
           <div>
             <h2 className={styles.ctaTitle}>Have photos from a CSEC ASTU event?</h2>
             <p className={styles.ctaText}>
-              Sample imagery is shown here. Share real event photography to feature your chapter.
+              Share event photography to feature your division or chapter in the gallery.
             </p>
           </div>
           <Link className={styles.ctaBtn} href="/contact">
             Share photos
-            <ArrowRight size={16} aria-hidden="true" />
+            <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -222,7 +265,7 @@ export default function GalleryClient() {
               aria-label="Close gallery preview"
               onClick={() => setLightboxIndex(null)}
             >
-              <X size={20} />
+              <X size={19} />
             </button>
 
             {filtered.length > 1 && (
@@ -235,7 +278,7 @@ export default function GalleryClient() {
                     setLightboxIndex((lightboxIndex - 1 + filtered.length) % filtered.length)
                   }
                 >
-                  <ChevronLeft size={22} />
+                  <ChevronLeft size={20} />
                 </button>
                 <button
                   type="button"
@@ -243,7 +286,7 @@ export default function GalleryClient() {
                   aria-label="Next photo"
                   onClick={() => setLightboxIndex((lightboxIndex + 1) % filtered.length)}
                 >
-                  <ChevronRight size={22} />
+                  <ChevronRight size={20} />
                 </button>
               </>
             )}
@@ -253,7 +296,7 @@ export default function GalleryClient() {
                 src={activeItem.src}
                 alt={activeItem.alt}
                 fill
-                sizes="(max-width: 960px) 100vw, 980px"
+                sizes="(max-width: 960px) 100vw, 960px"
                 className={styles.lightboxImage}
               />
             </div>
