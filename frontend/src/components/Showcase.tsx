@@ -229,7 +229,7 @@ export default function Showcase() {
       if (!document.hidden) {
         move(1);
       }
-    }, 1100);
+    }, 2200);
     return () => window.clearInterval(id);
   }, [playing, dialogItem, move]);
 

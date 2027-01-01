@@ -595,38 +595,38 @@ body[data-theme="dark"] .divisions {
   height: 100vh;
   height: 100svh;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(2rem, 4vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 3.5vw, 4rem);
   align-items: center;
-  padding: 74px max(6vw, calc((100% - 1280px) / 2)) 0;
+  padding: 74px max(8vw, calc((100% - 1080px) / 2)) 0;
   background:
-    radial-gradient(40% 50% at 28% 52%, color-mix(in srgb, var(--division-color) 16%, transparent), transparent),
+    radial-gradient(36% 46% at 30% 52%, color-mix(in srgb, var(--division-color) 15%, transparent), transparent),
     color-mix(in srgb, var(--division-color) 7%, #f6fafb);
   transition: background .5s ease;
 }
 
 body[data-theme="dark"] .division-stage {
   background:
-    radial-gradient(40% 50% at 28% 52%, color-mix(in srgb, var(--division-color) 18%, transparent), transparent),
+    radial-gradient(36% 46% at 30% 52%, color-mix(in srgb, var(--division-color) 18%, transparent), transparent),
     color-mix(in srgb, var(--division-color) 6%, #000000);
 }
 
 .division-stage canvas {
   width: 100%;
-  max-width: 560px;
+  max-width: 420px;
   justify-self: center;
   aspect-ratio: 1;
-  transform: scaleX(1.08);
+  transform: none;
   transform-origin: center;
 }
 
 .division-copy { min-width: 0; }
 
 .division-kicker {
-  margin: 0 0 .9rem;
+  margin: 0 0 .65rem;
   color: var(--division-color);
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
-  font-size: .82rem;
+  font-size: .72rem;
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -638,24 +638,24 @@ body[data-theme="dark"] .division-stage {
 }
 
 .division-name {
-  margin: 0 0 1rem;
+  margin: 0 0 .75rem;
   color: var(--division-color);
   font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
-  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-size: clamp(1.65rem, 2.7vw, 2.3rem);
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -.03em;
+  line-height: 1.14;
+  letter-spacing: -.025em;
   text-wrap: balance;
   animation: division-fade-up .35s ease;
 }
 
 .division-text {
-  max-width: 44ch;
-  margin: 0 0 1.4rem;
+  max-width: 42ch;
+  margin: 0 0 1.15rem;
   font-family: var(--font-inter), system-ui, sans-serif;
-  font-size: clamp(.98rem, 1.18vw, 1.08rem);
+  font-size: clamp(.92rem, 1vw, .98rem);
   font-weight: 400;
-  line-height: 1.72;
+  line-height: 1.65;
   color: #334155;
   animation: division-fade-up .4s ease;
 }
@@ -667,19 +667,19 @@ body[data-theme="dark"] .division-text {
 .division-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem;
-  margin: 0 0 1.85rem;
+  gap: .42rem;
+  margin: 0 0 1.4rem;
   animation: division-fade-up .45s ease;
 }
 
 .division-tags span {
-  padding: .34rem .82rem;
+  padding: .28rem .72rem;
   border: 1px solid color-mix(in srgb, var(--division-color) 28%, transparent);
   border-radius: 999px;
   background: color-mix(in srgb, var(--division-color) 8%, transparent);
   color: var(--division-color);
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
-  font-size: .74rem;
+  font-size: .7rem;
   font-weight: 500;
   letter-spacing: .04em;
 }

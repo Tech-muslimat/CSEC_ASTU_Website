@@ -4,6 +4,7 @@ import Alumni from "@/components/Alumni";
 import Navigation from "@/components/Navigation";
 import Timeline from "@/components/Timeline";
 import Showcase from "@/components/Showcase";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Alumni />
       <Timeline />
       <Showcase />
+      <Footer />
     </main>
   );
 }
