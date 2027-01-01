@@ -28,7 +28,7 @@ const scenes: Scene[] = [
   {
     name: "CSEC ASTU",
     caption: "Our student community",
-    color: "#ffffff",
+    color: "#101827",
     accent: "#c6f432",
     draw: (context, logo) => {
       const width = 480;
@@ -49,50 +49,6 @@ const scenes: Scene[] = [
         context.roundRect(x - 75 * scale, y + 30 * scale, 150 * scale, 190 * scale, [75 * scale, 75 * scale, 12, 12]);
         context.fill();
       });
-    },
-  },
-  {
-    name: "Software",
-    caption: "Apps and websites we build",
-    color: "#4da3ff",
-    draw: (context) => {
-      context.beginPath();
-      context.roundRect(110, 130, 380, 260, 20);
-      context.stroke();
-      context.beginPath();
-      context.roundRect(55, 425, 490, 36, 18);
-      context.fill();
-      context.stroke(new Path2D("M235 205L175 260L235 315M365 205L425 260L365 315M325 190L275 330"));
-    },
-  },
-  {
-    name: "Data",
-    caption: "Turning data into answers",
-    color: "#b57bff",
-    draw: (context) => {
-      context.beginPath();
-      context.ellipse(300, 130, 170, 60, 0, 0, Math.PI * 2);
-      context.stroke();
-      [250, 370, 470].forEach((y) => {
-        context.beginPath();
-        context.ellipse(300, y, 170, 60, 0, 0, Math.PI);
-        context.stroke();
-      });
-      context.stroke(new Path2D("M130 130V470M470 130V470"));
-    },
-  },
-  {
-    name: "Security",
-    caption: "Protecting systems",
-    color: "#ff5c5c",
-    draw: (context) => {
-      context.stroke(new Path2D("M300 45L505 125L475 390Q430 500 300 555Q170 500 125 390L95 125Z"));
-      context.beginPath();
-      context.roundRect(215, 270, 170, 140, 20);
-      context.fill();
-      context.beginPath();
-      context.arc(300, 270, 55, Math.PI, 0);
-      context.stroke();
     },
   },
   {
