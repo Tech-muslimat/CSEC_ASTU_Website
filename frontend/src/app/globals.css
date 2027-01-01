@@ -291,9 +291,9 @@ body[data-theme="dark"] .site-cta:hover {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   grid-template-rows: 1fr auto;
-  gap: 1rem 3vw;
+  gap: 0 3vw;
   align-items: center;
-  padding: max(96px, 8vh) max(6vw, calc((100% - 1280px) / 2)) 4vh;
+  padding: 74px max(6vw, calc((100% - 1280px) / 2)) 2vh;
   background: rgb(255 255 255 / 86%);
   backdrop-filter: blur(14px);
   color: #101827;
@@ -459,9 +459,6 @@ body[data-theme="dark"] .h-stage img { filter: brightness(0) invert(1); }
   filter: none;
   opacity: 0;
 }
-
-.h-stage.solid img { opacity: 1; }
-.h-stage.solid canvas { opacity: 0; }
 
 .h-cap {
   min-height: 1.6em;

@@ -116,7 +116,6 @@ export default function Hero() {
 
     let frame = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    let solidTimer: ReturnType<typeof setTimeout> | undefined;
     let visible = true;
     let started = false;
     let color = "#fff";
@@ -195,8 +194,6 @@ export default function Hero() {
       activeIndexRef.current = index;
       color = scenes[index].color;
       setActiveScene(index);
-      clearTimeout(solidTimer);
-      stage.classList.remove("solid");
       offscreenContext.clearRect(0, 0, 600, 600);
       offscreenContext.fillStyle = offscreenContext.strokeStyle = "#000";
       offscreenContext.lineWidth = 22;
@@ -219,7 +216,6 @@ export default function Hero() {
       });
       hero.style.setProperty("--accent", scenes[index].accent || color);
 
-      if (index === 0) solidTimer = setTimeout(() => stage.classList.add("solid"), reducedMotion ? 0 : 1200);
       if (reducedMotion) draw();
       schedule();
     };
@@ -238,7 +234,6 @@ export default function Hero() {
     };
     const pointerDown = (event: PointerEvent) => {
       if (reducedMotion) return;
-      stage.classList.remove("solid");
       const rect = canvas.getBoundingClientRect();
       const x = ((event.clientX - rect.left) * 600) / rect.width;
       const y = ((event.clientY - rect.top) * 600) / rect.height;
@@ -249,10 +244,6 @@ export default function Hero() {
         const push = Math.max(0, 220 - distance) * 0.7;
         dot.x += (dx / distance) * push;
         dot.y += (dy / distance) * push;
-      }
-      clearTimeout(solidTimer);
-      if (activeIndexRef.current === 0) {
-        solidTimer = setTimeout(() => stage.classList.add("solid"), 1500);
       }
     };
 
@@ -282,7 +273,6 @@ export default function Hero() {
 
     return () => {
       clearTimeout(timer);
-      clearTimeout(solidTimer);
       if (frame) cancelAnimationFrame(frame);
       observer.disconnect();
       resizeObserver.disconnect();
